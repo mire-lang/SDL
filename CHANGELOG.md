@@ -8,12 +8,15 @@
   and `write_u8/u16/u32/u64`. SDL's C entry points take pointer values as
   integers, so the conversion happens at this edge. Both modules are exported
   from their nested manifests.
+
+### Changed
+- **The status report is the version and the entry points.** `sdl::status()`
+  answers with the version and one entry point per namespace, with a one-line
+  help for each; `sdl::version()` returns the version on its own.
 - **Runtime symbol collision fixed.** Declaring `rt_alloc_raw` and the
   `rt_read_*` helpers locally with `:i64` collided with `mire::aux::pal`
   whenever a program loaded both. The binding now calls `pal::*` through the
   `conv` module instead of redeclaring the externs.
-
-### Changed
 - **One changelog.** The release history lives in this file; the duplicate
   `docs/CHANGELOG.md` is gone. Its pre-1.3 notes are folded into the entries
   below.
