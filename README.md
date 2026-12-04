@@ -538,6 +538,26 @@ Constants: `flag_error`, `flag_warning`, `flag_information`.
 
 ---
 
+## Status
+
+The package reports what it offers:
+
+```mire
+load sdl
+use dasu(sdl::status())
+```
+
+```
+Library: sdl
+Version: 1.3.2
+Entry points:
+  sdl3::video::create_window         create a window
+  sdl3::render::create_renderer      create a renderer for a window
+  ...
+```
+
+`sdl::version()` returns the version on its own.
+
 ## Quick start
 
 ```mire
