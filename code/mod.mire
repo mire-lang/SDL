@@ -1,19 +1,19 @@
 // SDL bindings for Mire (SDL2 + SDL3)
-// Version: 1.0.1
+// Version: 1.3.2
+
+// ── version() ──────────────────────────────────────────────────────────
+// The version this package declares. A consumer that checks the version of
+// the library it links against reads it from here.
+pub fn version: () :str {
+    return "1.3.2"
+}
 
 // ── status() ──────────────────────────────────────────────────────────
-// Returns a phpinfo-style console report of the library: name, version,
-// build profile, runtime tier, exported modules, and configuration.
-// Intended for `use dasu(sdl::status())` or direct `use sdl::status()`
-// to inspect what a loaded library provides.
+// The version of the library and one entry point per namespace, with a
+// one-line help for each. Intended for `use dasu(sdl::status())` or direct
+// `use sdl::status()` to see what the loaded library offers.
 pub fn status: () :str {
-    set report = "════════════════════════════════════════════════════════════════" :str mut
-    set report = report + "\nLibrary:    sdl" + "\n"
-    set report = report + "Version:    1.0.1" + "\n"
-    set report = report + "Description: SDL bindings for Mire (SDL2 + SDL3)" + "\n"
-    set report = report + "Runtime:    Mire / Avenys (minimal tier)" + "\n"
-    set report = report + "Exports:    sdl2, sdl3" + "\n"
-    set report = report + "Status:     active" + "\n"
-    set report = report + "════════════════════════════════════════════════════════════════" + "\n"
-    return report
+    // Kept as one literal: a `report + ...` chain this long is mis-compiled
+    // by the current optimizer (lines get reordered).
+    return "Library: sdl\nVersion: 1.3.2\nEntry points:\n  sdl3::init_video                   start the video subsystem\n  sdl3::video::create_window         create a window\n  sdl3::render::create_renderer      create a renderer for a window\n  sdl3::render::create_texture       create a texture for a renderer\n  sdl3::events::poll_event           read the next event\n  sdl3::keyboard::get_keyboard_count number of keyboards\n  sdl3::mouse::get_mouse_state       the state of the mouse\n  sdl3::gamepad::get_count           number of gamepads\n  sdl3::joystick::get_count          number of joysticks\n  sdl3::haptic::open                 open a haptic device\n  sdl3::sensor::get_count            number of sensors\n  sdl3::audio::get_playback_devices  list the audio devices\n  sdl3::font::text_width             width of a text in pixels\n  sdl3::timer::get_ticks             milliseconds since the start\n  sdl3::system::get_platform         the name of the platform\n  sdl3::filesystem::folder_home      the well-known folders\n  sdl3::clipboard::get_clipboard_text read the clipboard\n  sdl3::cpuinfo::get_num_logical_cpu_cores number of CPU cores\n  sdl3::misc::open_url               open a URL in the browser\n  sdl3::messagebox::show_simple_message_box show a message box\n  sdl3::power::get_power_info        the state of the battery\n  sdl3::structs::create_rect         allocate a rectangle\n  sdl3::version::get_version         the version of SDL\n  sdl3::conv::alloc_raw              allocate a buffer for an SDL call\n  sdl2::init_video                   start the video subsystem\n  sdl2::video::create_window         create a window\n  sdl2::render::create_renderer      create a renderer for a window\n  sdl2::events::poll_event           read the next event\n  sdl2::keyboard::get_scancode_name  the name of a key\n  sdl2::mouse::get_mouse_state       the state of the mouse\n  sdl2::audio::get_num_audio_devices number of audio devices\n  sdl2::timer::get_ticks             milliseconds since the start\n  sdl2::system::get_platform         the name of the platform\n  sdl2::filesystem::get_pref_path    the preferences folder of an app\n  sdl2::clipboard::get_clipboard_text read the clipboard\n  sdl2::cpuinfo::get_cpu_count       number of CPU cores\n  sdl2::misc::open_url               open a URL in the browser\n  sdl2::messagebox::show_simple_message_box show a message box\n  sdl2::power::state_on_battery      the state of the battery\n  sdl2::structs::alloc               allocate a structure\n  sdl2::version::get_revision        the revision of SDL\n  sdl2::conv::alloc_raw              allocate a buffer for an SDL call\n"
 }
