@@ -39,8 +39,8 @@ load sdl::sdl3
 }
 
 @[test] pub fn power_state_valid: () :bool {
-    set st = power::get_power_info(0, 0)
-    return st == power::state_unknown() || st == power::state_on_battery() || st == power::state_no_battery() || st == power::state_charging() || st == power::state_charged()
+    set st = sdl::sdl3::power::get_power_info(0, 0)
+    return st == sdl::sdl3::power::state_unknown() || st == sdl::sdl3::power::state_on_battery() || st == sdl::sdl3::power::state_no_battery() || st == sdl::sdl3::power::state_charging() || st == sdl::sdl3::power::state_charged()
 }
 
 @[test] pub fn keyboard_scancode_name_roundtrip: () :bool {
