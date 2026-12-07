@@ -30,8 +30,8 @@ publisher = "publish.toml"
 registry = "mor"
 
 [dependencies]
-mire = { path = "~/.owl/libs/mire" }
-kioto = { path = "~/.owl/libs/kioto", version = "3.0.0" }
+mire = { path = "~/.owl/libs/mire", version = "2.1.5-beta" }
+kioto = { path = "~/.owl/libs/kioto", version = "3.1.1" }
 sdl = { path = "." }
 
 [exports]

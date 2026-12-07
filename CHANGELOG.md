@@ -17,6 +17,17 @@
   `rt_read_*` helpers locally with `:i64` collided with `mire::aux::pal`
   whenever a program loaded both. The binding now calls `pal::*` through the
   `conv` module instead of redeclaring the externs.
+- **The runtime bindings are reached by their canonical path.** The
+  conversion layer reached them by their short name, and the short name of a
+  module follows the order the modules were loaded in. The platform layer has
+  an umbrella module that asks for the same name, so a program that loaded
+  `mire::pal` took the name first and the calls failed. The canonical path
+  always names the module it spells, so that is what the package uses now.
+- **The manifest names the versions it builds against.** The dependencies
+  carry `mire@2.1.5-beta` and `kioto@3.1.1`, and the lockfile says which
+  version of the ecosystem the package was resolved against. The dependency on
+  Kioto named 3.0.0, the version from before the platform layer moved into
+  the standard library.
 - **One changelog.** The release history lives in this file; the duplicate
   `docs/CHANGELOG.md` is gone. Its pre-1.3 notes are folded into the entries
   below.
