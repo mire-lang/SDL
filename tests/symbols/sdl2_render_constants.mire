@@ -1,0 +1,167 @@
+load sdl::sdl2::render
+load! /tests/_support/harness
+
+@[test]
+pub fn render_texture_access_static_success: () :bool {
+    return use! harness::check("render::texture::access::static", render::texture::access::static() == 0)
+}
+
+@[test]
+pub fn render_texture_access_streaming_success: () :bool {
+    return use! harness::check("render::texture::access::streaming", render::texture::access::streaming() == 1)
+}
+
+@[test]
+pub fn render_texture_access_target_success: () :bool {
+    return use! harness::check("render::texture::access::target", render::texture::access::target() == 2)
+}
+
+@[test]
+pub fn render_pixel_format_rgba8888_success: () :bool {
+    return use! harness::check("render::pixel::format::rgba8888", render::pixel::format::rgba8888() == 372645892)
+}
+
+@[test]
+pub fn render_pixel_format_bgra8888_success: () :bool {
+    return use! harness::check("render::pixel::format::bgra8888", render::pixel::format::bgra8888() == 376840196)
+}
+
+@[test]
+pub fn render_pixel_format_rgb24_success: () :bool {
+    return use! harness::check("render::pixel::format::rgb24", render::pixel::format::rgb24() == 386127691)
+}
+
+@[test]
+pub fn render_pixel_format_bgr24_success: () :bool {
+    return use! harness::check("render::pixel::format::bgr24", render::pixel::format::bgr24() == 390331915)
+}
+
+@[test]
+pub fn render_blend_mode_none_success: () :bool {
+    return use! harness::check("render::blend::mode::none", render::blend::mode::none() == 0)
+}
+
+@[test]
+pub fn render_blend_mode_blend_success: () :bool {
+    return use! harness::check("render::blend::mode::blend", render::blend::mode::blend() == 1)
+}
+
+@[test]
+pub fn render_blend_mode_add_success: () :bool {
+    return use! harness::check("render::blend::mode::add", render::blend::mode::add() == 2)
+}
+
+@[test]
+pub fn render_blend_mode_mod_success: () :bool {
+    return use! harness::check("render::blend::mode::mod", render::blend::mode::mod() == 4)
+}
+
+@[test]
+pub fn render_blend_mode_mul_success: () :bool {
+    return use! harness::check("render::blend::mode::mul", render::blend::mode::mul() == 8)
+}
+
+@[test]
+pub fn render_renderer_flag_software_success: () :bool {
+    return use! harness::check("render::renderer::flag::software", render::renderer::flag::software() == 0x00000001)
+}
+
+@[test]
+pub fn render_renderer_flag_accelerated_success: () :bool {
+    return use! harness::check("render::renderer::flag::accelerated", render::renderer::flag::accelerated() == 0x00000002)
+}
+
+@[test]
+pub fn render_renderer_flag_presentvsync_success: () :bool {
+    return use! harness::check("render::renderer::flag::presentvsync", render::renderer::flag::presentvsync() == 0x00000004)
+}
+
+@[test]
+pub fn render_renderer_flag_target_texture_success: () :bool {
+    return use! harness::check("render::renderer::flag::target::texture", render::renderer::flag::target::texture() == 0x00000008)
+}
+
+@[test]
+pub fn render_flip_none_success: () :bool {
+    return use! harness::check("render::flip::none", render::flip::none() == 0)
+}
+
+@[test]
+pub fn render_flip_horizontal_success: () :bool {
+    return use! harness::check("render::flip::horizontal", render::flip::horizontal() == 1)
+}
+
+@[test]
+pub fn render_flip_vertical_success: () :bool {
+    return use! harness::check("render::flip::vertical", render::flip::vertical() == 2)
+}
+
+@[test]
+pub fn render_constants_limit: () :bool {
+    set ok = true :bool mut
+    if render::texture::access::static() < 0 { set ok = false }
+    if render::texture::access::static() != render::texture::access::static() { set ok = false }
+    if render::texture::access::streaming() < 0 { set ok = false }
+    if render::texture::access::streaming() != render::texture::access::streaming() { set ok = false }
+    if render::texture::access::target() < 0 { set ok = false }
+    if render::texture::access::target() != render::texture::access::target() { set ok = false }
+    if render::pixel::format::rgba8888() < 0 { set ok = false }
+    if render::pixel::format::rgba8888() != render::pixel::format::rgba8888() { set ok = false }
+    if render::pixel::format::bgra8888() < 0 { set ok = false }
+    if render::pixel::format::bgra8888() != render::pixel::format::bgra8888() { set ok = false }
+    if render::pixel::format::rgb24() < 0 { set ok = false }
+    if render::pixel::format::rgb24() != render::pixel::format::rgb24() { set ok = false }
+    if render::pixel::format::bgr24() < 0 { set ok = false }
+    if render::pixel::format::bgr24() != render::pixel::format::bgr24() { set ok = false }
+    if render::blend::mode::none() < 0 { set ok = false }
+    if render::blend::mode::none() != render::blend::mode::none() { set ok = false }
+    if render::blend::mode::blend() < 0 { set ok = false }
+    if render::blend::mode::blend() != render::blend::mode::blend() { set ok = false }
+    if render::blend::mode::add() < 0 { set ok = false }
+    if render::blend::mode::add() != render::blend::mode::add() { set ok = false }
+    if render::blend::mode::mod() < 0 { set ok = false }
+    if render::blend::mode::mod() != render::blend::mode::mod() { set ok = false }
+    if render::blend::mode::mul() < 0 { set ok = false }
+    if render::blend::mode::mul() != render::blend::mode::mul() { set ok = false }
+    if render::renderer::flag::software() < 0 { set ok = false }
+    if render::renderer::flag::software() != render::renderer::flag::software() { set ok = false }
+    if render::renderer::flag::accelerated() < 0 { set ok = false }
+    if render::renderer::flag::accelerated() != render::renderer::flag::accelerated() { set ok = false }
+    if render::renderer::flag::presentvsync() < 0 { set ok = false }
+    if render::renderer::flag::presentvsync() != render::renderer::flag::presentvsync() { set ok = false }
+    if render::renderer::flag::target::texture() < 0 { set ok = false }
+    if render::renderer::flag::target::texture() != render::renderer::flag::target::texture() { set ok = false }
+    if render::flip::none() < 0 { set ok = false }
+    if render::flip::none() != render::flip::none() { set ok = false }
+    if render::flip::horizontal() < 0 { set ok = false }
+    if render::flip::horizontal() != render::flip::horizontal() { set ok = false }
+    if render::flip::vertical() < 0 { set ok = false }
+    if render::flip::vertical() != render::flip::vertical() { set ok = false }
+    return use! harness::check("render::constants/limit", ok)
+}
+
+@[test]
+pub fn render_constants_anomaly: () :bool {
+    set ok = true :bool mut
+    if render::texture::access::static() != render::texture::access::static() { set ok = false }
+    if render::texture::access::streaming() != render::texture::access::streaming() { set ok = false }
+    if render::texture::access::target() != render::texture::access::target() { set ok = false }
+    if render::pixel::format::rgba8888() != render::pixel::format::rgba8888() { set ok = false }
+    if render::pixel::format::bgra8888() != render::pixel::format::bgra8888() { set ok = false }
+    if render::pixel::format::rgb24() != render::pixel::format::rgb24() { set ok = false }
+    if render::pixel::format::bgr24() != render::pixel::format::bgr24() { set ok = false }
+    if render::blend::mode::none() != render::blend::mode::none() { set ok = false }
+    if render::blend::mode::blend() != render::blend::mode::blend() { set ok = false }
+    if render::blend::mode::add() != render::blend::mode::add() { set ok = false }
+    if render::blend::mode::mod() != render::blend::mode::mod() { set ok = false }
+    if render::blend::mode::mul() != render::blend::mode::mul() { set ok = false }
+    if render::renderer::flag::software() != render::renderer::flag::software() { set ok = false }
+    if render::renderer::flag::accelerated() != render::renderer::flag::accelerated() { set ok = false }
+    if render::renderer::flag::presentvsync() != render::renderer::flag::presentvsync() { set ok = false }
+    if render::renderer::flag::target::texture() != render::renderer::flag::target::texture() { set ok = false }
+    if render::flip::none() != render::flip::none() { set ok = false }
+    if render::flip::horizontal() != render::flip::horizontal() { set ok = false }
+    if render::flip::vertical() != render::flip::vertical() { set ok = false }
+    use! harness::anomaly("symbols/sdl2_render", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
+    return use! harness::check("render::constants/anomaly", ok)
+}

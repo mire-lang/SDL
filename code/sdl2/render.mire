@@ -1,4 +1,5 @@
 module render
+load sdl::sdl2::conv
 
 extern lib "SDL2"
 
@@ -43,54 +44,50 @@ extern fn SDL_GetRendererOutputSize: (renderer :i64, w :i64, h :i64) :i64 lib "S
 extern fn SDL_SetRenderTarget: (renderer :i64, texture :i64) :i64 lib "SDL2"
 extern fn SDL_GetRenderTarget: (renderer :i64) :i64 lib "SDL2"
 
-extern fn rt_alloc_raw: (size :i64) :i64 lib "c"
-extern fn rt_free_raw: (ptr :i64) lib "c"
-extern fn rt_write_u32: (ptr :i64, val :i64) lib "c"
-extern fn rt_read_u32: (ptr :i64) :i64 lib "c"
 
-pub fn texture_access_static: () :i64 { return 0 }
-pub fn texture_access_streaming: () :i64 { return 1 }
-pub fn texture_access_target: () :i64 { return 2 }
+pub fn texture::access::static: () :i64 { return 0 }
+pub fn texture::access::streaming: () :i64 { return 1 }
+pub fn texture::access::target: () :i64 { return 2 }
 
-pub fn pixel_format_rgba8888: () :i64 { return 372645892 }
-pub fn pixel_format_bgra8888: () :i64 { return 376840196 }
-pub fn pixel_format_rgb24: () :i64 { return 386127691 }
-pub fn pixel_format_bgr24: () :i64 { return 390331915 }
+pub fn pixel::format::rgba8888: () :i64 { return 372645892 }
+pub fn pixel::format::bgra8888: () :i64 { return 376840196 }
+pub fn pixel::format::rgb24: () :i64 { return 386127691 }
+pub fn pixel::format::bgr24: () :i64 { return 390331915 }
 
-pub fn blend_mode_none: () :i64 { return 0 }
-pub fn blend_mode_blend: () :i64 { return 1 }
-pub fn blend_mode_add: () :i64 { return 2 }
-pub fn blend_mode_mod: () :i64 { return 4 }
-pub fn blend_mode_mul: () :i64 { return 8 }
+pub fn blend::mode::none: () :i64 { return 0 }
+pub fn blend::mode::blend: () :i64 { return 1 }
+pub fn blend::mode::add: () :i64 { return 2 }
+pub fn blend::mode::mod: () :i64 { return 4 }
+pub fn blend::mode::mul: () :i64 { return 8 }
 
-pub fn renderer_flag_software: () :i64 { return 0x00000001 }
-pub fn renderer_flag_accelerated: () :i64 { return 0x00000002 }
-pub fn renderer_flag_presentvsync: () :i64 { return 0x00000004 }
-pub fn renderer_flag_target_texture: () :i64 { return 0x00000008 }
+pub fn renderer::flag::software: () :i64 { return 0x00000001 }
+pub fn renderer::flag::accelerated: () :i64 { return 0x00000002 }
+pub fn renderer::flag::presentvsync: () :i64 { return 0x00000004 }
+pub fn renderer::flag::target::texture: () :i64 { return 0x00000008 }
 
-pub fn flip_none: () :i64 { return 0 }
-pub fn flip_horizontal: () :i64 { return 1 }
-pub fn flip_vertical: () :i64 { return 2 }
+pub fn flip::none: () :i64 { return 0 }
+pub fn flip::horizontal: () :i64 { return 1 }
+pub fn flip::vertical: () :i64 { return 2 }
 
-pub fn create_renderer: (win :i64, driver :i64, flags :i64) :i64 {
+pub fn create::renderer: (win :i64, driver :i64, flags :i64) :i64 {
     return SDL_CreateRenderer(win driver flags)
 }
 
-pub fn create_default_renderer: (win :i64) :i64 {
+pub fn create::default::renderer: (win :i64) :i64 {
     return SDL_CreateRenderer(win 0 0x00000002)
 }
 
-pub fn destroy_renderer: (rend :i64) { SDL_DestroyRenderer(rend) }
+pub fn destroy::renderer: (rend :i64) { SDL_DestroyRenderer(rend) }
 
-pub fn get_renderer_info: (rend :i64, info_ptr :i64) :i64 { return SDL_GetRendererInfo(rend info_ptr) }
+pub fn get::renderer::info: (rend :i64, info_ptr :i64) :i64 { return SDL_GetRendererInfo(rend info_ptr) }
 
-pub fn get_num_render_drivers: () :i64 { return SDL_GetNumRenderDrivers() }
+pub fn get::num::render::drivers: () :i64 { return SDL_GetNumRenderDrivers() }
 
-pub fn set_draw_color: (rend :i64, r :i64, g :i64, b :i64, a :i64) :i64 {
+pub fn set::draw::color: (rend :i64, r :i64, g :i64, b :i64, a :i64) :i64 {
     return SDL_SetRenderDrawColor(rend r g b a)
 }
 
-pub fn get_draw_color: (rend :i64, r :i64, g :i64, b :i64, a :i64) :i64 {
+pub fn get::draw::color: (rend :i64, r :i64, g :i64, b :i64, a :i64) :i64 {
     return SDL_GetRenderDrawColor(rend r g b a)
 }
 
@@ -98,133 +95,133 @@ pub fn clear: (rend :i64) :i64 { return SDL_RenderClear(rend) }
 
 pub fn present: (rend :i64) :i64 { return SDL_RenderPresent(rend) }
 
-pub fn fill_screen: (rend :i64, r :i64, g :i64, b :i64) :bool {
+pub fn fill::screen: (rend :i64, r :i64, g :i64, b :i64) :bool {
     if SDL_SetRenderDrawColor(rend r g b 255) != 0 { return false }
     if SDL_RenderClear(rend) != 0 { return false }
     SDL_RenderPresent(rend)
     return true
 }
 
-pub fn create_texture: (rend :i64, format :i64, access :i64, w :i64, h :i64) :i64 {
+pub fn create::texture: (rend :i64, format :i64, access :i64, w :i64, h :i64) :i64 {
     return SDL_CreateTexture(rend format access w h)
 }
 
-pub fn destroy_texture: (tex :i64) { SDL_DestroyTexture(tex) }
+pub fn destroy::texture: (tex :i64) { SDL_DestroyTexture(tex) }
 
-pub fn update_texture: (tex :i64, rect_ptr :i64, pixels :i64, pitch :i64) :i64 {
+pub fn update::texture: (tex :i64, rect_ptr :i64, pixels :i64, pitch :i64) :i64 {
     return SDL_UpdateTexture(tex rect_ptr pixels pitch)
 }
 
-pub fn render_copy: (rend :i64, tex :i64, src :i64, dst :i64) :i64 {
+pub fn render::copy: (rend :i64, tex :i64, src :i64, dst :i64) :i64 {
     return SDL_RenderCopy(rend tex src dst)
 }
 
-pub fn render_copy_ex: (rend :i64, tex :i64, src :i64, dst :i64, angle :f64, center :i64, flip :i64) :i64 {
+pub fn render::copy::ex: (rend :i64, tex :i64, src :i64, dst :i64, angle :f64, center :i64, flip :i64) :i64 {
     return SDL_RenderCopyEx(rend tex src dst angle center flip)
 }
 
-pub fn fill_rect: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderFillRect(rend rect_ptr) }
+pub fn fill::rect: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderFillRect(rend rect_ptr) }
 
-pub fn fill_rect_xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
-    set rect = create_rect(x y w h)
+pub fn fill::rect::xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
+    set rect = create::rect(x y w h)
     if rect == 0 { return -1 }
     set ok = SDL_RenderFillRect(rend rect)
-    destroy_rect(rect)
+    destroy::rect(rect)
     return ok
 }
 
-pub fn draw_rect: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderDrawRect(rend rect_ptr) }
+pub fn draw::rect: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderDrawRect(rend rect_ptr) }
 
-pub fn draw_rect_xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
-    set rect = create_rect(x y w h)
+pub fn draw::rect::xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
+    set rect = create::rect(x y w h)
     if rect == 0 { return -1 }
     set ok = SDL_RenderDrawRect(rend rect)
-    destroy_rect(rect)
+    destroy::rect(rect)
     return ok
 }
 
-pub fn render_copy_xywh: (rend :i64, tex :i64, src_x :i64, src_y :i64, src_w :i64, src_h :i64, dst_x :i64, dst_y :i64, dst_w :i64, dst_h :i64) :i64 {
-    set src = create_rect(src_x src_y src_w src_h)
+pub fn render::copy::xywh: (rend :i64, tex :i64, src_x :i64, src_y :i64, src_w :i64, src_h :i64, dst_x :i64, dst_y :i64, dst_w :i64, dst_h :i64) :i64 {
+    set src = create::rect(src_x src_y src_w src_h)
     if src == 0 { return -1 }
-    set dst = create_rect(dst_x dst_y dst_w dst_h)
+    set dst = create::rect(dst_x dst_y dst_w dst_h)
     if dst == 0 {
-        destroy_rect(src)
+        destroy::rect(src)
         return -1
     }
     set ok = SDL_RenderCopy(rend tex src dst)
-    destroy_rect(src)
-    destroy_rect(dst)
+    destroy::rect(src)
+    destroy::rect(dst)
     return ok
 }
 
-pub fn set_viewport_xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
-    set rect = create_rect(x y w h)
+pub fn set::viewport::xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
+    set rect = create::rect(x y w h)
     if rect == 0 { return -1 }
     set ok = SDL_RenderSetViewport(rend rect)
-    destroy_rect(rect)
+    destroy::rect(rect)
     return ok
 }
 
-pub fn draw_line: (rend :i64, x1 :i64, y1 :i64, x2 :i64, y2 :i64) :i64 {
+pub fn draw::line: (rend :i64, x1 :i64, y1 :i64, x2 :i64, y2 :i64) :i64 {
     return SDL_RenderDrawLine(rend x1 y1 x2 y2)
 }
 
-pub fn draw_point: (rend :i64, x :i64, y :i64) :i64 { return SDL_RenderDrawPoint(rend x y) }
+pub fn draw::point: (rend :i64, x :i64, y :i64) :i64 { return SDL_RenderDrawPoint(rend x y) }
 
-pub fn set_viewport: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderSetViewport(rend rect_ptr) }
+pub fn set::viewport: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderSetViewport(rend rect_ptr) }
 
-pub fn get_viewport: (rend :i64, rect_ptr :i64) { SDL_RenderGetViewport(rend rect_ptr) }
+pub fn get::viewport: (rend :i64, rect_ptr :i64) { SDL_RenderGetViewport(rend rect_ptr) }
 
-pub fn set_clip_rect: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderSetClipRect(rend rect_ptr) }
+pub fn set::clip::rect: (rend :i64, rect_ptr :i64) :i64 { return SDL_RenderSetClipRect(rend rect_ptr) }
 
-pub fn set_clip_rect_xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
-    set rect = create_rect(x y w h)
+pub fn set::clip::rect::xywh: (rend :i64, x :i64, y :i64, w :i64, h :i64) :i64 {
+    set rect = create::rect(x y w h)
     if rect == 0 { return -1 }
     set ok = SDL_RenderSetClipRect(rend rect)
-    destroy_rect(rect)
+    destroy::rect(rect)
     return ok
 }
 
-pub fn get_clip_rect: (rend :i64, rect_ptr :i64) { SDL_RenderGetClipRect(rend rect_ptr) }
+pub fn get::clip::rect: (rend :i64, rect_ptr :i64) { SDL_RenderGetClipRect(rend rect_ptr) }
 
-pub fn set_logical_size: (rend :i64, w :i64, h :i64) :i64 { return SDL_RenderSetLogicalSize(rend w h) }
+pub fn set::logical::size: (rend :i64, w :i64, h :i64) :i64 { return SDL_RenderSetLogicalSize(rend w h) }
 
-pub fn get_logical_size: (rend :i64, w :i64, h :i64) { SDL_RenderGetLogicalSize(rend w h) }
+pub fn get::logical::size: (rend :i64, w :i64, h :i64) { SDL_RenderGetLogicalSize(rend w h) }
 
-pub fn set_scale: (rend :i64, sx :f64, sy :f64) :i64 { return SDL_RenderSetScale(rend sx sy) }
+pub fn set::scale: (rend :i64, sx :f64, sy :f64) :i64 { return SDL_RenderSetScale(rend sx sy) }
 
-pub fn get_scale: (rend :i64, sx :f64, sy :f64) { SDL_RenderGetScale(rend sx sy) }
+pub fn get::scale: (rend :i64, sx :f64, sy :f64) { SDL_RenderGetScale(rend sx sy) }
 
-pub fn set_blend_mode: (rend :i64, mode :i64) :i64 { return SDL_SetRenderDrawBlendMode(rend mode) }
+pub fn set::blend::mode: (rend :i64, mode :i64) :i64 { return SDL_SetRenderDrawBlendMode(rend mode) }
 
-pub fn get_blend_mode: (rend :i64, mode :i64) :i64 { return SDL_GetRenderDrawBlendMode(rend mode) }
+pub fn get::blend::mode: (rend :i64, mode :i64) :i64 { return SDL_GetRenderDrawBlendMode(rend mode) }
 
-pub fn get_output_size: (rend :i64, w :i64, h :i64) :i64 { return SDL_GetRendererOutputSize(rend w h) }
+pub fn get::output::size: (rend :i64, w :i64, h :i64) :i64 { return SDL_GetRendererOutputSize(rend w h) }
 
-pub fn set_render_target: (rend :i64, tex :i64) :i64 { return SDL_SetRenderTarget(rend tex) }
+pub fn set::render::target: (rend :i64, tex :i64) :i64 { return SDL_SetRenderTarget(rend tex) }
 
-pub fn get_render_target: (rend :i64) :i64 { return SDL_GetRenderTarget(rend) }
+pub fn get::render::target: (rend :i64) :i64 { return SDL_GetRenderTarget(rend) }
 
-pub fn create_rect: (x :i64, y :i64, w :i64, h :i64) :i64 {
-    set ptr = rt_alloc_raw(16)
+pub fn create::rect: (x :i64, y :i64, w :i64, h :i64) :i64 {
+    set ptr = conv::alloc::raw(16)
     if ptr == 0 { return 0 }
-    rt_write_u32(ptr, x)
-    rt_write_u32(ptr + 4, y)
-    rt_write_u32(ptr + 8, w)
-    rt_write_u32(ptr + 12, h)
+    conv::write::u32(ptr, x)
+    conv::write::u32(ptr + 4, y)
+    conv::write::u32(ptr + 8, w)
+    conv::write::u32(ptr + 12, h)
     return ptr
 }
 
-pub fn destroy_rect: (ptr :i64) {
-    if ptr != 0 { rt_free_raw(ptr) }
+pub fn destroy::rect: (ptr :i64) {
+    if ptr != 0 { conv::free::raw(ptr) }
 }
 
-pub fn rect_get_x: (rect_ptr :i64) :i64 { return rt_read_u32(rect_ptr) }
-pub fn rect_get_y: (rect_ptr :i64) :i64 { return rt_read_u32(rect_ptr + 4) }
-pub fn rect_get_w: (rect_ptr :i64) :i64 { return rt_read_u32(rect_ptr + 8) }
-pub fn rect_get_h: (rect_ptr :i64) :i64 { return rt_read_u32(rect_ptr + 12) }
+pub fn rect::get::x: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr) }
+pub fn rect::get::y: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr + 4) }
+pub fn rect::get::w: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr + 8) }
+pub fn rect::get::h: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr + 12) }
 
-pub fn rect_set_x: (rect_ptr :i64, x :i64) { rt_write_u32(rect_ptr, x) }
-pub fn rect_set_y: (rect_ptr :i64, y :i64) { rt_write_u32(rect_ptr + 4, y) }
-pub fn rect_set_w: (rect_ptr :i64, w :i64) { rt_write_u32(rect_ptr + 8, w) }
-pub fn rect_set_h: (rect_ptr :i64, h :i64) { rt_write_u32(rect_ptr + 12, h) }
+pub fn rect::set::x: (rect_ptr :i64, x :i64) { conv::write::u32(rect_ptr, x) }
+pub fn rect::set::y: (rect_ptr :i64, y :i64) { conv::write::u32(rect_ptr + 4, y) }
+pub fn rect::set::w: (rect_ptr :i64, w :i64) { conv::write::u32(rect_ptr + 8, w) }
+pub fn rect::set::h: (rect_ptr :i64, h :i64) { conv::write::u32(rect_ptr + 12, h) }

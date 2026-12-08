@@ -1,0 +1,87 @@
+load sdl::sdl3
+load! /tests/_support/harness
+
+@[test]
+pub fn init_init_timer_success: () :bool {
+    return use! harness::check("sdl3::init::timer", sdl3::init::timer() == 0x00000001)
+}
+
+@[test]
+pub fn init_init_audio_success: () :bool {
+    return use! harness::check("sdl3::init::audio", sdl3::init::audio() == 0x00000010)
+}
+
+@[test]
+pub fn init_init_video_success: () :bool {
+    return use! harness::check("sdl3::init::video", sdl3::init::video() == 0x00000020)
+}
+
+@[test]
+pub fn init_init_joystick_success: () :bool {
+    return use! harness::check("sdl3::init::joystick", sdl3::init::joystick() == 0x00000200)
+}
+
+@[test]
+pub fn init_init_gamepad_success: () :bool {
+    return use! harness::check("sdl3::init::gamepad", sdl3::init::gamepad() == 0x00002000)
+}
+
+@[test]
+pub fn init_init_events_success: () :bool {
+    return use! harness::check("sdl3::init::events", sdl3::init::events() == 0x00004000)
+}
+
+@[test]
+pub fn init_init_sensor_success: () :bool {
+    return use! harness::check("sdl3::init::sensor", sdl3::init::sensor() == 0x00008000)
+}
+
+@[test]
+pub fn init_init_camera_success: () :bool {
+    return use! harness::check("sdl3::init::camera", sdl3::init::camera() == 0x00010000)
+}
+
+@[test]
+pub fn init_init_everything_success: () :bool {
+    return use! harness::check("sdl3::init::everything", sdl3::init::everything() == 0x0000003F)
+}
+
+@[test]
+pub fn init_constants_limit: () :bool {
+    set ok = true :bool mut
+    if sdl3::init::timer() < 0 { set ok = false }
+    if sdl3::init::timer() != sdl3::init::timer() { set ok = false }
+    if sdl3::init::audio() < 0 { set ok = false }
+    if sdl3::init::audio() != sdl3::init::audio() { set ok = false }
+    if sdl3::init::video() < 0 { set ok = false }
+    if sdl3::init::video() != sdl3::init::video() { set ok = false }
+    if sdl3::init::joystick() < 0 { set ok = false }
+    if sdl3::init::joystick() != sdl3::init::joystick() { set ok = false }
+    if sdl3::init::gamepad() < 0 { set ok = false }
+    if sdl3::init::gamepad() != sdl3::init::gamepad() { set ok = false }
+    if sdl3::init::events() < 0 { set ok = false }
+    if sdl3::init::events() != sdl3::init::events() { set ok = false }
+    if sdl3::init::sensor() < 0 { set ok = false }
+    if sdl3::init::sensor() != sdl3::init::sensor() { set ok = false }
+    if sdl3::init::camera() < 0 { set ok = false }
+    if sdl3::init::camera() != sdl3::init::camera() { set ok = false }
+    if sdl3::init::everything() < 0 { set ok = false }
+    if sdl3::init::everything() != sdl3::init::everything() { set ok = false }
+    return use! harness::check("sdl3::constants/limit", ok)
+}
+
+@[test]
+pub fn init_constants_anomaly: () :bool {
+    set ok = true :bool mut
+    if sdl3::init::timer() != sdl3::init::timer() { set ok = false }
+    if sdl3::init::audio() != sdl3::init::audio() { set ok = false }
+    if sdl3::init::video() != sdl3::init::video() { set ok = false }
+    if sdl3::init::joystick() != sdl3::init::joystick() { set ok = false }
+    if sdl3::init::gamepad() != sdl3::init::gamepad() { set ok = false }
+    if sdl3::init::events() != sdl3::init::events() { set ok = false }
+    if sdl3::init::sensor() != sdl3::init::sensor() { set ok = false }
+    if sdl3::init::camera() != sdl3::init::camera() { set ok = false }
+    if sdl3::init::everything() != sdl3::init::everything() { set ok = false }
+    use! harness::anomaly("symbols/sdl3_init", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
+    return use! harness::check("sdl3::constants/anomaly", ok)
+}

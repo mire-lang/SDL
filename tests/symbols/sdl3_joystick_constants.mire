@@ -1,0 +1,111 @@
+load sdl::sdl3::joystick
+load! /tests/_support/harness
+
+@[test]
+pub fn joystick_type_unknown_success: () :bool {
+    return use! harness::check("joystick::type::unknown", joystick::type::unknown() == 0)
+}
+
+@[test]
+pub fn joystick_type_gamepad_success: () :bool {
+    return use! harness::check("joystick::type::gamepad", joystick::type::gamepad() == 1)
+}
+
+@[test]
+pub fn joystick_type_wheel_success: () :bool {
+    return use! harness::check("joystick::type::wheel", joystick::type::wheel() == 2)
+}
+
+@[test]
+pub fn joystick_type_arctStick_success: () :bool {
+    return use! harness::check("joystick::type::arctStick", joystick::type::arctStick() == 3)
+}
+
+@[test]
+pub fn joystick_type_flightStick_success: () :bool {
+    return use! harness::check("joystick::type::flightStick", joystick::type::flightStick() == 4)
+}
+
+@[test]
+pub fn joystick_type_dancePad_success: () :bool {
+    return use! harness::check("joystick::type::dancePad", joystick::type::dancePad() == 5)
+}
+
+@[test]
+pub fn joystick_type_guitar_success: () :bool {
+    return use! harness::check("joystick::type::guitar", joystick::type::guitar() == 6)
+}
+
+@[test]
+pub fn joystick_type_drumKit_success: () :bool {
+    return use! harness::check("joystick::type::drumKit", joystick::type::drumKit() == 7)
+}
+
+@[test]
+pub fn joystick_type_dancePadAlternate_success: () :bool {
+    return use! harness::check("joystick::type::dancePadAlternate", joystick::type::dancePadAlternate() == 8)
+}
+
+@[test]
+pub fn joystick_type_guitarAlternate_success: () :bool {
+    return use! harness::check("joystick::type::guitarAlternate", joystick::type::guitarAlternate() == 9)
+}
+
+@[test]
+pub fn joystick_type_ddrum_success: () :bool {
+    return use! harness::check("joystick::type::ddrum", joystick::type::ddrum() == 10)
+}
+
+@[test]
+pub fn joystick_type_arcadePad_success: () :bool {
+    return use! harness::check("joystick::type::arcadePad", joystick::type::arcadePad() == 11)
+}
+
+@[test]
+pub fn joystick_constants_limit: () :bool {
+    set ok = true :bool mut
+    if joystick::type::unknown() < 0 { set ok = false }
+    if joystick::type::unknown() != joystick::type::unknown() { set ok = false }
+    if joystick::type::gamepad() < 0 { set ok = false }
+    if joystick::type::gamepad() != joystick::type::gamepad() { set ok = false }
+    if joystick::type::wheel() < 0 { set ok = false }
+    if joystick::type::wheel() != joystick::type::wheel() { set ok = false }
+    if joystick::type::arctStick() < 0 { set ok = false }
+    if joystick::type::arctStick() != joystick::type::arctStick() { set ok = false }
+    if joystick::type::flightStick() < 0 { set ok = false }
+    if joystick::type::flightStick() != joystick::type::flightStick() { set ok = false }
+    if joystick::type::dancePad() < 0 { set ok = false }
+    if joystick::type::dancePad() != joystick::type::dancePad() { set ok = false }
+    if joystick::type::guitar() < 0 { set ok = false }
+    if joystick::type::guitar() != joystick::type::guitar() { set ok = false }
+    if joystick::type::drumKit() < 0 { set ok = false }
+    if joystick::type::drumKit() != joystick::type::drumKit() { set ok = false }
+    if joystick::type::dancePadAlternate() < 0 { set ok = false }
+    if joystick::type::dancePadAlternate() != joystick::type::dancePadAlternate() { set ok = false }
+    if joystick::type::guitarAlternate() < 0 { set ok = false }
+    if joystick::type::guitarAlternate() != joystick::type::guitarAlternate() { set ok = false }
+    if joystick::type::ddrum() < 0 { set ok = false }
+    if joystick::type::ddrum() != joystick::type::ddrum() { set ok = false }
+    if joystick::type::arcadePad() < 0 { set ok = false }
+    if joystick::type::arcadePad() != joystick::type::arcadePad() { set ok = false }
+    return use! harness::check("joystick::constants/limit", ok)
+}
+
+@[test]
+pub fn joystick_constants_anomaly: () :bool {
+    set ok = true :bool mut
+    if joystick::type::unknown() != joystick::type::unknown() { set ok = false }
+    if joystick::type::gamepad() != joystick::type::gamepad() { set ok = false }
+    if joystick::type::wheel() != joystick::type::wheel() { set ok = false }
+    if joystick::type::arctStick() != joystick::type::arctStick() { set ok = false }
+    if joystick::type::flightStick() != joystick::type::flightStick() { set ok = false }
+    if joystick::type::dancePad() != joystick::type::dancePad() { set ok = false }
+    if joystick::type::guitar() != joystick::type::guitar() { set ok = false }
+    if joystick::type::drumKit() != joystick::type::drumKit() { set ok = false }
+    if joystick::type::dancePadAlternate() != joystick::type::dancePadAlternate() { set ok = false }
+    if joystick::type::guitarAlternate() != joystick::type::guitarAlternate() { set ok = false }
+    if joystick::type::ddrum() != joystick::type::ddrum() { set ok = false }
+    if joystick::type::arcadePad() != joystick::type::arcadePad() { set ok = false }
+    use! harness::anomaly("symbols/sdl3_joystick", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
+    return use! harness::check("joystick::constants/anomaly", ok)
+}
