@@ -7,116 +7,116 @@ extern lib "SDL3"
 extern fn rt_write_f32: (ptr :i64, val :f64) lib "c"
 extern fn rt_read_f32: (ptr :i64) :f64 lib "c"
 
-pub fn rect_size: () :i64 { return 16 }
-pub fn frect_size: () :i64 { return 16 }
-pub fn point_size: () :i64 { return 8 }
-pub fn fpoint_size: () :i64 { return 8 }
-pub fn color_size: () :i64 { return 4 }
-pub fn rect_invalid: () :i64 { return 0 }
+pub fn rect::size: () :i64 { return 16 }
+pub fn frect::size: () :i64 { return 16 }
+pub fn point::size: () :i64 { return 8 }
+pub fn fpoint::size: () :i64 { return 8 }
+pub fn color::size: () :i64 { return 4 }
+pub fn rect::invalid: () :i64 { return 0 }
 
-pub fn alloc: (size :i64) :i64 { return conv::alloc_raw(size) }
+pub fn alloc: (size :i64) :i64 { return conv::alloc::raw(size) }
 pub fn destroy: (ptr :i64) {
-    if ptr != 0 { conv::free_raw(ptr) }
+    if ptr != 0 { conv::free::raw(ptr) }
 }
 
-pub fn write_i32: (ptr :i64, offset :i64, val :i64) {
-    conv::write_u32(ptr + offset, val)
+pub fn write::i32: (ptr :i64, offset :i64, val :i64) {
+    conv::write::u32(ptr + offset, val)
 }
 
-pub fn read_i32: (ptr :i64, offset :i64) :i64 {
-    return conv::read_u32(ptr + offset)
+pub fn read::i32: (ptr :i64, offset :i64) :i64 {
+    return conv::read::u32(ptr + offset)
 }
 
-pub fn write_f32: (ptr :i64, offset :i64, val :f64) {
+pub fn write::f32: (ptr :i64, offset :i64, val :f64) {
     rt_write_f32(ptr + offset, val)
 }
 
-pub fn read_f32: (ptr :i64, offset :i64) :f64 {
+pub fn read::f32: (ptr :i64, offset :i64) :f64 {
     return rt_read_f32(ptr + offset)
 }
 
-pub fn create_rect: (x :i64, y :i64, w :i64, h :i64) :i64 {
-    set ptr = use! structs::alloc(use! structs::rect_size())
+pub fn create::rect: (x :i64, y :i64, w :i64, h :i64) :i64 {
+    set ptr = use! structs::alloc(use! structs::rect::size())
     if ptr == 0 { return 0 }
-    use! structs::write_i32(ptr, 0, x)
-    use! structs::write_i32(ptr, 4, y)
-    use! structs::write_i32(ptr, 8, w)
-    use! structs::write_i32(ptr, 12, h)
+    use! structs::write::i32(ptr, 0, x)
+    use! structs::write::i32(ptr, 4, y)
+    use! structs::write::i32(ptr, 8, w)
+    use! structs::write::i32(ptr, 12, h)
     return ptr
 }
 
-pub fn create_frect: (x :f64, y :f64, w :f64, h :f64) :i64 {
-    set ptr = use! structs::alloc(use! structs::frect_size())
+pub fn create::frect: (x :f64, y :f64, w :f64, h :f64) :i64 {
+    set ptr = use! structs::alloc(use! structs::frect::size())
     if ptr == 0 { return 0 }
-    use! structs::write_f32(ptr, 0, x)
-    use! structs::write_f32(ptr, 4, y)
-    use! structs::write_f32(ptr, 8, w)
-    use! structs::write_f32(ptr, 12, h)
+    use! structs::write::f32(ptr, 0, x)
+    use! structs::write::f32(ptr, 4, y)
+    use! structs::write::f32(ptr, 8, w)
+    use! structs::write::f32(ptr, 12, h)
     return ptr
 }
 
-pub fn create_point: (x :i64, y :i64) :i64 {
-    set ptr = use! structs::alloc(use! structs::point_size())
+pub fn create::point: (x :i64, y :i64) :i64 {
+    set ptr = use! structs::alloc(use! structs::point::size())
     if ptr == 0 { return 0 }
-    use! structs::write_i32(ptr, 0, x)
-    use! structs::write_i32(ptr, 4, y)
+    use! structs::write::i32(ptr, 0, x)
+    use! structs::write::i32(ptr, 4, y)
     return ptr
 }
 
-pub fn create_fpoint: (x :f64, y :f64) :i64 {
-    set ptr = use! structs::alloc(use! structs::fpoint_size())
+pub fn create::fpoint: (x :f64, y :f64) :i64 {
+    set ptr = use! structs::alloc(use! structs::fpoint::size())
     if ptr == 0 { return 0 }
-    use! structs::write_f32(ptr, 0, x)
-    use! structs::write_f32(ptr, 4, y)
+    use! structs::write::f32(ptr, 0, x)
+    use! structs::write::f32(ptr, 4, y)
     return ptr
 }
 
-pub fn create_color: (r :i64, g :i64, b :i64, a :i64) :i64 {
-    set ptr = use! structs::alloc(use! structs::color_size())
+pub fn create::color: (r :i64, g :i64, b :i64, a :i64) :i64 {
+    set ptr = use! structs::alloc(use! structs::color::size())
     if ptr == 0 { return 0 }
-    conv::write_u8(ptr, r)
-    conv::write_u8(ptr + 1, g)
-    conv::write_u8(ptr + 2, b)
-    conv::write_u8(ptr + 3, a)
+    conv::write::u8(ptr, r)
+    conv::write::u8(ptr + 1, g)
+    conv::write::u8(ptr + 2, b)
+    conv::write::u8(ptr + 3, a)
     return ptr
 }
 
-pub fn rect_get_x: (rect_ptr :i64) :i64 { return use! structs::read_i32(rect_ptr, 0) }
-pub fn rect_get_y: (rect_ptr :i64) :i64 { return use! structs::read_i32(rect_ptr, 4) }
-pub fn rect_get_w: (rect_ptr :i64) :i64 { return use! structs::read_i32(rect_ptr, 8) }
-pub fn rect_get_h: (rect_ptr :i64) :i64 { return use! structs::read_i32(rect_ptr, 12) }
+pub fn rect::get::x: (rect_ptr :i64) :i64 { return use! structs::read::i32(rect_ptr, 0) }
+pub fn rect::get::y: (rect_ptr :i64) :i64 { return use! structs::read::i32(rect_ptr, 4) }
+pub fn rect::get::w: (rect_ptr :i64) :i64 { return use! structs::read::i32(rect_ptr, 8) }
+pub fn rect::get::h: (rect_ptr :i64) :i64 { return use! structs::read::i32(rect_ptr, 12) }
 
-pub fn rect_set_x: (rect_ptr :i64, x :i64) { use! structs::write_i32(rect_ptr, 0, x) }
-pub fn rect_set_y: (rect_ptr :i64, y :i64) { use! structs::write_i32(rect_ptr, 4, y) }
-pub fn rect_set_w: (rect_ptr :i64, w :i64) { use! structs::write_i32(rect_ptr, 8, w) }
-pub fn rect_set_h: (rect_ptr :i64, h :i64) { use! structs::write_i32(rect_ptr, 12, h) }
+pub fn rect::set::x: (rect_ptr :i64, x :i64) { use! structs::write::i32(rect_ptr, 0, x) }
+pub fn rect::set::y: (rect_ptr :i64, y :i64) { use! structs::write::i32(rect_ptr, 4, y) }
+pub fn rect::set::w: (rect_ptr :i64, w :i64) { use! structs::write::i32(rect_ptr, 8, w) }
+pub fn rect::set::h: (rect_ptr :i64, h :i64) { use! structs::write::i32(rect_ptr, 12, h) }
 
-pub fn frect_get_x: (rect_ptr :i64) :f64 { return use! structs::read_f32(rect_ptr, 0) }
-pub fn frect_get_y: (rect_ptr :i64) :f64 { return use! structs::read_f32(rect_ptr, 4) }
-pub fn frect_get_w: (rect_ptr :i64) :f64 { return use! structs::read_f32(rect_ptr, 8) }
-pub fn frect_get_h: (rect_ptr :i64) :f64 { return use! structs::read_f32(rect_ptr, 12) }
+pub fn frect::get::x: (rect_ptr :i64) :f64 { return use! structs::read::f32(rect_ptr, 0) }
+pub fn frect::get::y: (rect_ptr :i64) :f64 { return use! structs::read::f32(rect_ptr, 4) }
+pub fn frect::get::w: (rect_ptr :i64) :f64 { return use! structs::read::f32(rect_ptr, 8) }
+pub fn frect::get::h: (rect_ptr :i64) :f64 { return use! structs::read::f32(rect_ptr, 12) }
 
-pub fn frect_set_x: (rect_ptr :i64, x :f64) { use! structs::write_f32(rect_ptr, 0, x) }
-pub fn frect_set_y: (rect_ptr :i64, y :f64) { use! structs::write_f32(rect_ptr, 4, y) }
-pub fn frect_set_w: (rect_ptr :i64, w :f64) { use! structs::write_f32(rect_ptr, 8, w) }
-pub fn frect_set_h: (rect_ptr :i64, h :f64) { use! structs::write_f32(rect_ptr, 12, h) }
+pub fn frect::set::x: (rect_ptr :i64, x :f64) { use! structs::write::f32(rect_ptr, 0, x) }
+pub fn frect::set::y: (rect_ptr :i64, y :f64) { use! structs::write::f32(rect_ptr, 4, y) }
+pub fn frect::set::w: (rect_ptr :i64, w :f64) { use! structs::write::f32(rect_ptr, 8, w) }
+pub fn frect::set::h: (rect_ptr :i64, h :f64) { use! structs::write::f32(rect_ptr, 12, h) }
 
-pub fn point_get_x: (ptr :i64) :i64 { return use! structs::read_i32(ptr, 0) }
-pub fn point_get_y: (ptr :i64) :i64 { return use! structs::read_i32(ptr, 4) }
-pub fn point_set_x: (ptr :i64, x :i64) { use! structs::write_i32(ptr, 0, x) }
-pub fn point_set_y: (ptr :i64, y :i64) { use! structs::write_i32(ptr, 4, y) }
+pub fn point::get::x: (ptr :i64) :i64 { return use! structs::read::i32(ptr, 0) }
+pub fn point::get::y: (ptr :i64) :i64 { return use! structs::read::i32(ptr, 4) }
+pub fn point::set::x: (ptr :i64, x :i64) { use! structs::write::i32(ptr, 0, x) }
+pub fn point::set::y: (ptr :i64, y :i64) { use! structs::write::i32(ptr, 4, y) }
 
-pub fn fpoint_get_x: (ptr :i64) :f64 { return use! structs::read_f32(ptr, 0) }
-pub fn fpoint_get_y: (ptr :i64) :f64 { return use! structs::read_f32(ptr, 4) }
-pub fn fpoint_set_x: (ptr :i64, x :f64) { use! structs::write_f32(ptr, 0, x) }
-pub fn fpoint_set_y: (ptr :i64, y :f64) { use! structs::write_f32(ptr, 4, y) }
+pub fn fpoint::get::x: (ptr :i64) :f64 { return use! structs::read::f32(ptr, 0) }
+pub fn fpoint::get::y: (ptr :i64) :f64 { return use! structs::read::f32(ptr, 4) }
+pub fn fpoint::set::x: (ptr :i64, x :f64) { use! structs::write::f32(ptr, 0, x) }
+pub fn fpoint::set::y: (ptr :i64, y :f64) { use! structs::write::f32(ptr, 4, y) }
 
-pub fn color_get_r: (ptr :i64) :i64 { return conv::read_u8(ptr) }
-pub fn color_get_g: (ptr :i64) :i64 { return conv::read_u8(ptr + 1) }
-pub fn color_get_b: (ptr :i64) :i64 { return conv::read_u8(ptr + 2) }
-pub fn color_get_a: (ptr :i64) :i64 { return conv::read_u8(ptr + 3) }
-pub fn color_set_r: (ptr :i64, r :i64) { conv::write_u8(ptr, r) }
-pub fn color_set_g: (ptr :i64, g :i64) { conv::write_u8(ptr + 1, g) }
-pub fn color_set_b: (ptr :i64, b :i64) { conv::write_u8(ptr + 2, b) }
-pub fn color_set_a: (ptr :i64, a :i64) { conv::write_u8(ptr + 3, a) }
+pub fn color::get::r: (ptr :i64) :i64 { return conv::read::u8(ptr) }
+pub fn color::get::g: (ptr :i64) :i64 { return conv::read::u8(ptr + 1) }
+pub fn color::get::b: (ptr :i64) :i64 { return conv::read::u8(ptr + 2) }
+pub fn color::get::a: (ptr :i64) :i64 { return conv::read::u8(ptr + 3) }
+pub fn color::set::r: (ptr :i64, r :i64) { conv::write::u8(ptr, r) }
+pub fn color::set::g: (ptr :i64, g :i64) { conv::write::u8(ptr + 1, g) }
+pub fn color::set::b: (ptr :i64, b :i64) { conv::write::u8(ptr + 2, b) }
+pub fn color::set::a: (ptr :i64, a :i64) { conv::write::u8(ptr + 3, a) }
 

@@ -35,28 +35,28 @@ extern fn SDL_SetHint: (name :str, value :str) :bool lib "SDL3"
 extern fn SDL_GetHint: (name :str) :str lib "SDL3"
 
 // ── Init flags ─────────────────────────────────────────────────────
-pub fn init_timer: () :i64 { return 0x00000001 }
-pub fn init_audio: () :i64 { return 0x00000010 }
-pub fn init_video: () :i64 { return 0x00000020 }
-pub fn init_joystick: () :i64 { return 0x00000200 }
-pub fn init_gamepad: () :i64 { return 0x00002000 }
-pub fn init_events: () :i64 { return 0x00004000 }
-pub fn init_sensor: () :i64 { return 0x00008000 }
-pub fn init_camera: () :i64 { return 0x00010000 }
-pub fn init_everything: () :i64 { return 0x0000003F }
+pub fn init::timer: () :i64 { return 0x00000001 }
+pub fn init::audio: () :i64 { return 0x00000010 }
+pub fn init::video: () :i64 { return 0x00000020 }
+pub fn init::joystick: () :i64 { return 0x00000200 }
+pub fn init::gamepad: () :i64 { return 0x00002000 }
+pub fn init::events: () :i64 { return 0x00004000 }
+pub fn init::sensor: () :i64 { return 0x00008000 }
+pub fn init::camera: () :i64 { return 0x00010000 }
+pub fn init::everything: () :i64 { return 0x0000003F }
 
 pub fn init: (flags :i64) :bool { return SDL_Init(flags) }
 
 pub fn quit: () { SDL_Quit() }
 
-pub fn get_error: () :str { return SDL_GetError() }
+pub fn get::error: () :str { return SDL_GetError() }
 
 pub fn delay: (ms :i64) { SDL_Delay(ms) }
 
-pub fn get_ticks: () :i64 { return SDL_GetTicks() }
+pub fn get::ticks: () :i64 { return SDL_GetTicks() }
 
-pub fn get_ticks_ns: () :i64 { return SDL_GetTicksNS() }
+pub fn get::ticks::ns: () :i64 { return SDL_GetTicksNS() }
 
-pub fn set_hint: (name :str, value :str) :bool { return SDL_SetHint(name, value) }
+pub fn set::hint: (name :str, value :str) :bool { return SDL_SetHint(name, value) }
 
-pub fn get_hint: (name :str) :str { return SDL_GetHint(name) }
+pub fn get::hint: (name :str) :str { return SDL_GetHint(name) }

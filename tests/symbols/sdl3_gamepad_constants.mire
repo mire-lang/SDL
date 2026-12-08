@@ -3,229 +3,229 @@ load! /tests/_support/harness
 
 @[test]
 pub fn gamepad_axis_left_x_success: () :bool {
-    return use! harness::check("gamepad::axis_left_x", gamepad::axis_left_x() == 0)
+    return use! harness::check("gamepad::axis::left::x", gamepad::axis::left::x() == 0)
 }
 
 @[test]
 pub fn gamepad_axis_left_y_success: () :bool {
-    return use! harness::check("gamepad::axis_left_y", gamepad::axis_left_y() == 1)
+    return use! harness::check("gamepad::axis::left::y", gamepad::axis::left::y() == 1)
 }
 
 @[test]
 pub fn gamepad_axis_right_x_success: () :bool {
-    return use! harness::check("gamepad::axis_right_x", gamepad::axis_right_x() == 2)
+    return use! harness::check("gamepad::axis::right::x", gamepad::axis::right::x() == 2)
 }
 
 @[test]
 pub fn gamepad_axis_right_y_success: () :bool {
-    return use! harness::check("gamepad::axis_right_y", gamepad::axis_right_y() == 3)
+    return use! harness::check("gamepad::axis::right::y", gamepad::axis::right::y() == 3)
 }
 
 @[test]
 pub fn gamepad_axis_left_trigger_success: () :bool {
-    return use! harness::check("gamepad::axis_left_trigger", gamepad::axis_left_trigger() == 4)
+    return use! harness::check("gamepad::axis::left::trigger", gamepad::axis::left::trigger() == 4)
 }
 
 @[test]
 pub fn gamepad_axis_right_trigger_success: () :bool {
-    return use! harness::check("gamepad::axis_right_trigger", gamepad::axis_right_trigger() == 5)
+    return use! harness::check("gamepad::axis::right::trigger", gamepad::axis::right::trigger() == 5)
 }
 
 @[test]
 pub fn gamepad_button_a_success: () :bool {
-    return use! harness::check("gamepad::button_a", gamepad::button_a() == 0)
+    return use! harness::check("gamepad::button::a", gamepad::button::a() == 0)
 }
 
 @[test]
 pub fn gamepad_button_b_success: () :bool {
-    return use! harness::check("gamepad::button_b", gamepad::button_b() == 1)
+    return use! harness::check("gamepad::button::b", gamepad::button::b() == 1)
 }
 
 @[test]
 pub fn gamepad_button_x_success: () :bool {
-    return use! harness::check("gamepad::button_x", gamepad::button_x() == 2)
+    return use! harness::check("gamepad::button::x", gamepad::button::x() == 2)
 }
 
 @[test]
 pub fn gamepad_button_y_success: () :bool {
-    return use! harness::check("gamepad::button_y", gamepad::button_y() == 3)
+    return use! harness::check("gamepad::button::y", gamepad::button::y() == 3)
 }
 
 @[test]
 pub fn gamepad_button_back_success: () :bool {
-    return use! harness::check("gamepad::button_back", gamepad::button_back() == 4)
+    return use! harness::check("gamepad::button::back", gamepad::button::back() == 4)
 }
 
 @[test]
 pub fn gamepad_button_guide_success: () :bool {
-    return use! harness::check("gamepad::button_guide", gamepad::button_guide() == 5)
+    return use! harness::check("gamepad::button::guide", gamepad::button::guide() == 5)
 }
 
 @[test]
 pub fn gamepad_button_start_success: () :bool {
-    return use! harness::check("gamepad::button_start", gamepad::button_start() == 6)
+    return use! harness::check("gamepad::button::start", gamepad::button::start() == 6)
 }
 
 @[test]
 pub fn gamepad_button_left_stick_success: () :bool {
-    return use! harness::check("gamepad::button_left_stick", gamepad::button_left_stick() == 7)
+    return use! harness::check("gamepad::button::left::stick", gamepad::button::left::stick() == 7)
 }
 
 @[test]
 pub fn gamepad_button_right_stick_success: () :bool {
-    return use! harness::check("gamepad::button_right_stick", gamepad::button_right_stick() == 8)
+    return use! harness::check("gamepad::button::right::stick", gamepad::button::right::stick() == 8)
 }
 
 @[test]
 pub fn gamepad_button_left_shoulder_success: () :bool {
-    return use! harness::check("gamepad::button_left_shoulder", gamepad::button_left_shoulder() == 9)
+    return use! harness::check("gamepad::button::left::shoulder", gamepad::button::left::shoulder() == 9)
 }
 
 @[test]
 pub fn gamepad_button_right_shoulder_success: () :bool {
-    return use! harness::check("gamepad::button_right_shoulder", gamepad::button_right_shoulder() == 10)
+    return use! harness::check("gamepad::button::right::shoulder", gamepad::button::right::shoulder() == 10)
 }
 
 @[test]
 pub fn gamepad_button_dpad_up_success: () :bool {
-    return use! harness::check("gamepad::button_dpad_up", gamepad::button_dpad_up() == 11)
+    return use! harness::check("gamepad::button::dpad::up", gamepad::button::dpad::up() == 11)
 }
 
 @[test]
 pub fn gamepad_button_dpad_down_success: () :bool {
-    return use! harness::check("gamepad::button_dpad_down", gamepad::button_dpad_down() == 12)
+    return use! harness::check("gamepad::button::dpad::down", gamepad::button::dpad::down() == 12)
 }
 
 @[test]
 pub fn gamepad_button_dpad_left_success: () :bool {
-    return use! harness::check("gamepad::button_dpad_left", gamepad::button_dpad_left() == 13)
+    return use! harness::check("gamepad::button::dpad::left", gamepad::button::dpad::left() == 13)
 }
 
 @[test]
 pub fn gamepad_button_dpad_right_success: () :bool {
-    return use! harness::check("gamepad::button_dpad_right", gamepad::button_dpad_right() == 14)
+    return use! harness::check("gamepad::button::dpad::right", gamepad::button::dpad::right() == 14)
 }
 
 @[test]
 pub fn gamepad_button_misc1_success: () :bool {
-    return use! harness::check("gamepad::button_misc1", gamepad::button_misc1() == 15)
+    return use! harness::check("gamepad::button::misc1", gamepad::button::misc1() == 15)
 }
 
 @[test]
 pub fn gamepad_button_paddle1_success: () :bool {
-    return use! harness::check("gamepad::button_paddle1", gamepad::button_paddle1() == 16)
+    return use! harness::check("gamepad::button::paddle1", gamepad::button::paddle1() == 16)
 }
 
 @[test]
 pub fn gamepad_button_paddle2_success: () :bool {
-    return use! harness::check("gamepad::button_paddle2", gamepad::button_paddle2() == 17)
+    return use! harness::check("gamepad::button::paddle2", gamepad::button::paddle2() == 17)
 }
 
 @[test]
 pub fn gamepad_button_paddle3_success: () :bool {
-    return use! harness::check("gamepad::button_paddle3", gamepad::button_paddle3() == 18)
+    return use! harness::check("gamepad::button::paddle3", gamepad::button::paddle3() == 18)
 }
 
 @[test]
 pub fn gamepad_button_paddle4_success: () :bool {
-    return use! harness::check("gamepad::button_paddle4", gamepad::button_paddle4() == 19)
+    return use! harness::check("gamepad::button::paddle4", gamepad::button::paddle4() == 19)
 }
 
 @[test]
 pub fn gamepad_button_touchpad_success: () :bool {
-    return use! harness::check("gamepad::button_touchpad", gamepad::button_touchpad() == 20)
+    return use! harness::check("gamepad::button::touchpad", gamepad::button::touchpad() == 20)
 }
 
 @[test]
 pub fn gamepad_constants_limit: () :bool {
     set ok = true :bool mut
-    if gamepad::axis_left_x() < 0 { set ok = false }
-    if gamepad::axis_left_x() != gamepad::axis_left_x() { set ok = false }
-    if gamepad::axis_left_y() < 0 { set ok = false }
-    if gamepad::axis_left_y() != gamepad::axis_left_y() { set ok = false }
-    if gamepad::axis_right_x() < 0 { set ok = false }
-    if gamepad::axis_right_x() != gamepad::axis_right_x() { set ok = false }
-    if gamepad::axis_right_y() < 0 { set ok = false }
-    if gamepad::axis_right_y() != gamepad::axis_right_y() { set ok = false }
-    if gamepad::axis_left_trigger() < 0 { set ok = false }
-    if gamepad::axis_left_trigger() != gamepad::axis_left_trigger() { set ok = false }
-    if gamepad::axis_right_trigger() < 0 { set ok = false }
-    if gamepad::axis_right_trigger() != gamepad::axis_right_trigger() { set ok = false }
-    if gamepad::button_a() < 0 { set ok = false }
-    if gamepad::button_a() != gamepad::button_a() { set ok = false }
-    if gamepad::button_b() < 0 { set ok = false }
-    if gamepad::button_b() != gamepad::button_b() { set ok = false }
-    if gamepad::button_x() < 0 { set ok = false }
-    if gamepad::button_x() != gamepad::button_x() { set ok = false }
-    if gamepad::button_y() < 0 { set ok = false }
-    if gamepad::button_y() != gamepad::button_y() { set ok = false }
-    if gamepad::button_back() < 0 { set ok = false }
-    if gamepad::button_back() != gamepad::button_back() { set ok = false }
-    if gamepad::button_guide() < 0 { set ok = false }
-    if gamepad::button_guide() != gamepad::button_guide() { set ok = false }
-    if gamepad::button_start() < 0 { set ok = false }
-    if gamepad::button_start() != gamepad::button_start() { set ok = false }
-    if gamepad::button_left_stick() < 0 { set ok = false }
-    if gamepad::button_left_stick() != gamepad::button_left_stick() { set ok = false }
-    if gamepad::button_right_stick() < 0 { set ok = false }
-    if gamepad::button_right_stick() != gamepad::button_right_stick() { set ok = false }
-    if gamepad::button_left_shoulder() < 0 { set ok = false }
-    if gamepad::button_left_shoulder() != gamepad::button_left_shoulder() { set ok = false }
-    if gamepad::button_right_shoulder() < 0 { set ok = false }
-    if gamepad::button_right_shoulder() != gamepad::button_right_shoulder() { set ok = false }
-    if gamepad::button_dpad_up() < 0 { set ok = false }
-    if gamepad::button_dpad_up() != gamepad::button_dpad_up() { set ok = false }
-    if gamepad::button_dpad_down() < 0 { set ok = false }
-    if gamepad::button_dpad_down() != gamepad::button_dpad_down() { set ok = false }
-    if gamepad::button_dpad_left() < 0 { set ok = false }
-    if gamepad::button_dpad_left() != gamepad::button_dpad_left() { set ok = false }
-    if gamepad::button_dpad_right() < 0 { set ok = false }
-    if gamepad::button_dpad_right() != gamepad::button_dpad_right() { set ok = false }
-    if gamepad::button_misc1() < 0 { set ok = false }
-    if gamepad::button_misc1() != gamepad::button_misc1() { set ok = false }
-    if gamepad::button_paddle1() < 0 { set ok = false }
-    if gamepad::button_paddle1() != gamepad::button_paddle1() { set ok = false }
-    if gamepad::button_paddle2() < 0 { set ok = false }
-    if gamepad::button_paddle2() != gamepad::button_paddle2() { set ok = false }
-    if gamepad::button_paddle3() < 0 { set ok = false }
-    if gamepad::button_paddle3() != gamepad::button_paddle3() { set ok = false }
-    if gamepad::button_paddle4() < 0 { set ok = false }
-    if gamepad::button_paddle4() != gamepad::button_paddle4() { set ok = false }
-    if gamepad::button_touchpad() < 0 { set ok = false }
-    if gamepad::button_touchpad() != gamepad::button_touchpad() { set ok = false }
+    if gamepad::axis::left::x() < 0 { set ok = false }
+    if gamepad::axis::left::x() != gamepad::axis::left::x() { set ok = false }
+    if gamepad::axis::left::y() < 0 { set ok = false }
+    if gamepad::axis::left::y() != gamepad::axis::left::y() { set ok = false }
+    if gamepad::axis::right::x() < 0 { set ok = false }
+    if gamepad::axis::right::x() != gamepad::axis::right::x() { set ok = false }
+    if gamepad::axis::right::y() < 0 { set ok = false }
+    if gamepad::axis::right::y() != gamepad::axis::right::y() { set ok = false }
+    if gamepad::axis::left::trigger() < 0 { set ok = false }
+    if gamepad::axis::left::trigger() != gamepad::axis::left::trigger() { set ok = false }
+    if gamepad::axis::right::trigger() < 0 { set ok = false }
+    if gamepad::axis::right::trigger() != gamepad::axis::right::trigger() { set ok = false }
+    if gamepad::button::a() < 0 { set ok = false }
+    if gamepad::button::a() != gamepad::button::a() { set ok = false }
+    if gamepad::button::b() < 0 { set ok = false }
+    if gamepad::button::b() != gamepad::button::b() { set ok = false }
+    if gamepad::button::x() < 0 { set ok = false }
+    if gamepad::button::x() != gamepad::button::x() { set ok = false }
+    if gamepad::button::y() < 0 { set ok = false }
+    if gamepad::button::y() != gamepad::button::y() { set ok = false }
+    if gamepad::button::back() < 0 { set ok = false }
+    if gamepad::button::back() != gamepad::button::back() { set ok = false }
+    if gamepad::button::guide() < 0 { set ok = false }
+    if gamepad::button::guide() != gamepad::button::guide() { set ok = false }
+    if gamepad::button::start() < 0 { set ok = false }
+    if gamepad::button::start() != gamepad::button::start() { set ok = false }
+    if gamepad::button::left::stick() < 0 { set ok = false }
+    if gamepad::button::left::stick() != gamepad::button::left::stick() { set ok = false }
+    if gamepad::button::right::stick() < 0 { set ok = false }
+    if gamepad::button::right::stick() != gamepad::button::right::stick() { set ok = false }
+    if gamepad::button::left::shoulder() < 0 { set ok = false }
+    if gamepad::button::left::shoulder() != gamepad::button::left::shoulder() { set ok = false }
+    if gamepad::button::right::shoulder() < 0 { set ok = false }
+    if gamepad::button::right::shoulder() != gamepad::button::right::shoulder() { set ok = false }
+    if gamepad::button::dpad::up() < 0 { set ok = false }
+    if gamepad::button::dpad::up() != gamepad::button::dpad::up() { set ok = false }
+    if gamepad::button::dpad::down() < 0 { set ok = false }
+    if gamepad::button::dpad::down() != gamepad::button::dpad::down() { set ok = false }
+    if gamepad::button::dpad::left() < 0 { set ok = false }
+    if gamepad::button::dpad::left() != gamepad::button::dpad::left() { set ok = false }
+    if gamepad::button::dpad::right() < 0 { set ok = false }
+    if gamepad::button::dpad::right() != gamepad::button::dpad::right() { set ok = false }
+    if gamepad::button::misc1() < 0 { set ok = false }
+    if gamepad::button::misc1() != gamepad::button::misc1() { set ok = false }
+    if gamepad::button::paddle1() < 0 { set ok = false }
+    if gamepad::button::paddle1() != gamepad::button::paddle1() { set ok = false }
+    if gamepad::button::paddle2() < 0 { set ok = false }
+    if gamepad::button::paddle2() != gamepad::button::paddle2() { set ok = false }
+    if gamepad::button::paddle3() < 0 { set ok = false }
+    if gamepad::button::paddle3() != gamepad::button::paddle3() { set ok = false }
+    if gamepad::button::paddle4() < 0 { set ok = false }
+    if gamepad::button::paddle4() != gamepad::button::paddle4() { set ok = false }
+    if gamepad::button::touchpad() < 0 { set ok = false }
+    if gamepad::button::touchpad() != gamepad::button::touchpad() { set ok = false }
     return use! harness::check("gamepad::constants/limit", ok)
 }
 
 @[test]
 pub fn gamepad_constants_anomaly: () :bool {
     set ok = true :bool mut
-    if gamepad::axis_left_x() != gamepad::axis_left_x() { set ok = false }
-    if gamepad::axis_left_y() != gamepad::axis_left_y() { set ok = false }
-    if gamepad::axis_right_x() != gamepad::axis_right_x() { set ok = false }
-    if gamepad::axis_right_y() != gamepad::axis_right_y() { set ok = false }
-    if gamepad::axis_left_trigger() != gamepad::axis_left_trigger() { set ok = false }
-    if gamepad::axis_right_trigger() != gamepad::axis_right_trigger() { set ok = false }
-    if gamepad::button_a() != gamepad::button_a() { set ok = false }
-    if gamepad::button_b() != gamepad::button_b() { set ok = false }
-    if gamepad::button_x() != gamepad::button_x() { set ok = false }
-    if gamepad::button_y() != gamepad::button_y() { set ok = false }
-    if gamepad::button_back() != gamepad::button_back() { set ok = false }
-    if gamepad::button_guide() != gamepad::button_guide() { set ok = false }
-    if gamepad::button_start() != gamepad::button_start() { set ok = false }
-    if gamepad::button_left_stick() != gamepad::button_left_stick() { set ok = false }
-    if gamepad::button_right_stick() != gamepad::button_right_stick() { set ok = false }
-    if gamepad::button_left_shoulder() != gamepad::button_left_shoulder() { set ok = false }
-    if gamepad::button_right_shoulder() != gamepad::button_right_shoulder() { set ok = false }
-    if gamepad::button_dpad_up() != gamepad::button_dpad_up() { set ok = false }
-    if gamepad::button_dpad_down() != gamepad::button_dpad_down() { set ok = false }
-    if gamepad::button_dpad_left() != gamepad::button_dpad_left() { set ok = false }
-    if gamepad::button_dpad_right() != gamepad::button_dpad_right() { set ok = false }
-    if gamepad::button_misc1() != gamepad::button_misc1() { set ok = false }
-    if gamepad::button_paddle1() != gamepad::button_paddle1() { set ok = false }
-    if gamepad::button_paddle2() != gamepad::button_paddle2() { set ok = false }
-    if gamepad::button_paddle3() != gamepad::button_paddle3() { set ok = false }
-    if gamepad::button_paddle4() != gamepad::button_paddle4() { set ok = false }
-    if gamepad::button_touchpad() != gamepad::button_touchpad() { set ok = false }
+    if gamepad::axis::left::x() != gamepad::axis::left::x() { set ok = false }
+    if gamepad::axis::left::y() != gamepad::axis::left::y() { set ok = false }
+    if gamepad::axis::right::x() != gamepad::axis::right::x() { set ok = false }
+    if gamepad::axis::right::y() != gamepad::axis::right::y() { set ok = false }
+    if gamepad::axis::left::trigger() != gamepad::axis::left::trigger() { set ok = false }
+    if gamepad::axis::right::trigger() != gamepad::axis::right::trigger() { set ok = false }
+    if gamepad::button::a() != gamepad::button::a() { set ok = false }
+    if gamepad::button::b() != gamepad::button::b() { set ok = false }
+    if gamepad::button::x() != gamepad::button::x() { set ok = false }
+    if gamepad::button::y() != gamepad::button::y() { set ok = false }
+    if gamepad::button::back() != gamepad::button::back() { set ok = false }
+    if gamepad::button::guide() != gamepad::button::guide() { set ok = false }
+    if gamepad::button::start() != gamepad::button::start() { set ok = false }
+    if gamepad::button::left::stick() != gamepad::button::left::stick() { set ok = false }
+    if gamepad::button::right::stick() != gamepad::button::right::stick() { set ok = false }
+    if gamepad::button::left::shoulder() != gamepad::button::left::shoulder() { set ok = false }
+    if gamepad::button::right::shoulder() != gamepad::button::right::shoulder() { set ok = false }
+    if gamepad::button::dpad::up() != gamepad::button::dpad::up() { set ok = false }
+    if gamepad::button::dpad::down() != gamepad::button::dpad::down() { set ok = false }
+    if gamepad::button::dpad::left() != gamepad::button::dpad::left() { set ok = false }
+    if gamepad::button::dpad::right() != gamepad::button::dpad::right() { set ok = false }
+    if gamepad::button::misc1() != gamepad::button::misc1() { set ok = false }
+    if gamepad::button::paddle1() != gamepad::button::paddle1() { set ok = false }
+    if gamepad::button::paddle2() != gamepad::button::paddle2() { set ok = false }
+    if gamepad::button::paddle3() != gamepad::button::paddle3() { set ok = false }
+    if gamepad::button::paddle4() != gamepad::button::paddle4() { set ok = false }
+    if gamepad::button::touchpad() != gamepad::button::touchpad() { set ok = false }
     use! harness::anomaly("symbols/sdl3_gamepad", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
     return use! harness::check("gamepad::constants/anomaly", ok)
 }

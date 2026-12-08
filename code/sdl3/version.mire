@@ -5,11 +5,11 @@ extern lib "SDL3"
 extern fn SDL_GetVersion: () :i64 lib "SDL3"
 extern fn SDL_GetRevision: () :str lib "SDL3"
 
-pub fn get_version: () :i64 {
+pub fn get::version: () :i64 {
     return SDL_GetVersion()
 }
 
-pub fn get_revision: () :str {
+pub fn get::revision: () :str {
     return SDL_GetRevision()
 }
 

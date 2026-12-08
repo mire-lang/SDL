@@ -4,12 +4,20 @@
 
 ### Added
 - **`sdl3::conv` and `sdl2::conv`** — i64-handle wrappers over the runtime's
-  pointer-based byte access: `alloc_raw`, `free_raw`, `read_u8/u16/u32/u64`
-  and `write_u8/u16/u32/u64`. SDL's C entry points take pointer values as
+  pointer-based byte access: `alloc::raw`, `free::raw`, `read::u8/u16/u32/u64`
+  and `write::u8/u16/u32/u64`. SDL's C entry points take pointer values as
   integers, so the conversion happens at this edge. Both modules are exported
   from their nested manifests.
 
 ### Changed
+- **The public names are hierarchical.** Every public function and struct of
+  the package is now spelled with `::` between the parts of its name, and no
+  public name carries an underscore: `conv::write::u32` was `write_u32`,
+  `sdl3::event::quit` was `event_quit`, and the window and renderer
+  entry points say which object they belong to. The rule is mechanical — each
+  `_` of a name became `::` — so a name says which namespace it belongs to
+  and a reader can find the rest of the family by the prefix. The declarations
+  keep the `::`; the compiler normalizes a call to the dotted form it emits.
 - **The status report is the version and the entry points.** `sdl::status()`
   answers with the version and one entry point per namespace, with a one-line
   help for each; `sdl::version()` returns the version on its own.

@@ -19,21 +19,21 @@ fn as_i64: (p :ptr) :i64 {
     return q
 }
 
-pub fn alloc_raw: (size :i64) :i64 {
-    set p = mire::aux::pal::bytes_alloc(size)
+pub fn alloc::raw: (size :i64) :i64 {
+    set p = mire::aux::pal::bytes::alloc(size)
     return as_i64(p)
 }
 
-pub fn free_raw: (p :i64) {
-    mire::aux::pal::bytes_free(as_ptr(p))
+pub fn free::raw: (p :i64) {
+    mire::aux::pal::bytes::free(as_ptr(p))
 }
 
-pub fn read_u8: (p :i64) :i64 { return mire::aux::pal::read_u8(as_ptr(p)) }
-pub fn read_u16: (p :i64) :i64 { return mire::aux::pal::read_u16(as_ptr(p)) }
-pub fn read_u32: (p :i64) :i64 { return mire::aux::pal::read_u32(as_ptr(p)) }
-pub fn read_u64: (p :i64) :i64 { return mire::aux::pal::read_u64(as_ptr(p)) }
+pub fn read::u8: (p :i64) :i64 { return mire::aux::pal::read::u8(as_ptr(p)) }
+pub fn read::u16: (p :i64) :i64 { return mire::aux::pal::read::u16(as_ptr(p)) }
+pub fn read::u32: (p :i64) :i64 { return mire::aux::pal::read::u32(as_ptr(p)) }
+pub fn read::u64: (p :i64) :i64 { return mire::aux::pal::read::u64(as_ptr(p)) }
 
-pub fn write_u8: (p :i64, value :i64) { mire::aux::pal::write_u8(as_ptr(p) value) }
-pub fn write_u16: (p :i64, value :i64) { mire::aux::pal::write_u16(as_ptr(p) value) }
-pub fn write_u32: (p :i64, value :i64) { mire::aux::pal::write_u32(as_ptr(p) value) }
-pub fn write_u64: (p :i64, value :i64) { mire::aux::pal::write_u64(as_ptr(p) value) }
+pub fn write::u8: (p :i64, value :i64) { mire::aux::pal::write::u8(as_ptr(p) value) }
+pub fn write::u16: (p :i64, value :i64) { mire::aux::pal::write::u16(as_ptr(p) value) }
+pub fn write::u32: (p :i64, value :i64) { mire::aux::pal::write::u32(as_ptr(p) value) }
+pub fn write::u64: (p :i64, value :i64) { mire::aux::pal::write::u64(as_ptr(p) value) }
