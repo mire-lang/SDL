@@ -4,6 +4,6 @@ extern lib "SDL2"
 
 extern fn SDL_GetRevision: () :str lib "SDL2"
 
-pub fn get_revision: () :str {
+pub fn get::revision: () :str {
     return SDL_GetRevision()
 }

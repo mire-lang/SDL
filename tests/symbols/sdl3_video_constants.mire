@@ -3,149 +3,149 @@ load! /tests/_support/harness
 
 @[test]
 pub fn video_window_flag_fullscreen_success: () :bool {
-    return use! harness::check("video::window_flag_fullscreen", video::window_flag_fullscreen() == 0x0000000000000001)
+    return use! harness::check("video::window::flag::fullscreen", video::window::flag::fullscreen() == 0x0000000000000001)
 }
 
 @[test]
 pub fn video_window_flag_opengl_success: () :bool {
-    return use! harness::check("video::window_flag_opengl", video::window_flag_opengl() == 0x0000000000000002)
+    return use! harness::check("video::window::flag::opengl", video::window::flag::opengl() == 0x0000000000000002)
 }
 
 @[test]
 pub fn video_window_flag_hidden_success: () :bool {
-    return use! harness::check("video::window_flag_hidden", video::window_flag_hidden() == 0x0000000000000008)
+    return use! harness::check("video::window::flag::hidden", video::window::flag::hidden() == 0x0000000000000008)
 }
 
 @[test]
 pub fn video_window_flag_borderless_success: () :bool {
-    return use! harness::check("video::window_flag_borderless", video::window_flag_borderless() == 0x0000000000000010)
+    return use! harness::check("video::window::flag::borderless", video::window::flag::borderless() == 0x0000000000000010)
 }
 
 @[test]
 pub fn video_window_flag_resizable_success: () :bool {
-    return use! harness::check("video::window_flag_resizable", video::window_flag_resizable() == 0x0000000000000020)
+    return use! harness::check("video::window::flag::resizable", video::window::flag::resizable() == 0x0000000000000020)
 }
 
 @[test]
 pub fn video_window_flag_minimized_success: () :bool {
-    return use! harness::check("video::window_flag_minimized", video::window_flag_minimized() == 0x0000000000000040)
+    return use! harness::check("video::window::flag::minimized", video::window::flag::minimized() == 0x0000000000000040)
 }
 
 @[test]
 pub fn video_window_flag_maximized_success: () :bool {
-    return use! harness::check("video::window_flag_maximized", video::window_flag_maximized() == 0x0000000000000080)
+    return use! harness::check("video::window::flag::maximized", video::window::flag::maximized() == 0x0000000000000080)
 }
 
 @[test]
 pub fn video_window_flag_mouse_grabbed_success: () :bool {
-    return use! harness::check("video::window_flag_mouse_grabbed", video::window_flag_mouse_grabbed() == 0x0000000000000100)
+    return use! harness::check("video::window::flag::mouse::grabbed", video::window::flag::mouse::grabbed() == 0x0000000000000100)
 }
 
 @[test]
 pub fn video_window_flag_input_focus_success: () :bool {
-    return use! harness::check("video::window_flag_input_focus", video::window_flag_input_focus() == 0x0000000000000200)
+    return use! harness::check("video::window::flag::input::focus", video::window::flag::input::focus() == 0x0000000000000200)
 }
 
 @[test]
 pub fn video_window_flag_mouse_focus_success: () :bool {
-    return use! harness::check("video::window_flag_mouse_focus", video::window_flag_mouse_focus() == 0x0000000000000400)
+    return use! harness::check("video::window::flag::mouse::focus", video::window::flag::mouse::focus() == 0x0000000000000400)
 }
 
 @[test]
 pub fn video_window_flag_always_on_top_success: () :bool {
-    return use! harness::check("video::window_flag_always_on_top", video::window_flag_always_on_top() == 0x0000000000008000)
+    return use! harness::check("video::window::flag::always::on::top", video::window::flag::always::on::top() == 0x0000000000008000)
 }
 
 @[test]
 pub fn video_window_flag_utility_success: () :bool {
-    return use! harness::check("video::window_flag_utility", video::window_flag_utility() == 0x0000000000002000)
+    return use! harness::check("video::window::flag::utility", video::window::flag::utility() == 0x0000000000002000)
 }
 
 @[test]
 pub fn video_window_flag_tooltip_success: () :bool {
-    return use! harness::check("video::window_flag_tooltip", video::window_flag_tooltip() == 0x0000000000010000)
+    return use! harness::check("video::window::flag::tooltip", video::window::flag::tooltip() == 0x0000000000010000)
 }
 
 @[test]
 pub fn video_window_flag_popup_menu_success: () :bool {
-    return use! harness::check("video::window_flag_popup_menu", video::window_flag_popup_menu() == 0x0000000000020000)
+    return use! harness::check("video::window::flag::popup::menu", video::window::flag::popup::menu() == 0x0000000000020000)
 }
 
 @[test]
 pub fn video_window_flag_vulkan_success: () :bool {
-    return use! harness::check("video::window_flag_vulkan", video::window_flag_vulkan() == 0x0000000010000000)
+    return use! harness::check("video::window::flag::vulkan", video::window::flag::vulkan() == 0x0000000010000000)
 }
 
 @[test]
 pub fn video_window_flag_transparent_success: () :bool {
-    return use! harness::check("video::window_flag_transparent", video::window_flag_transparent() == 0x0000000100000000)
+    return use! harness::check("video::window::flag::transparent", video::window::flag::transparent() == 0x0000000100000000)
 }
 
 @[test]
 pub fn video_window_flag_high_pi_display_success: () :bool {
-    return use! harness::check("video::window_flag_high_pi_display", video::window_flag_high_pi_display() == 0x0000000200000000)
+    return use! harness::check("video::window::flag::high::pi::display", video::window::flag::high::pi::display() == 0x0000000200000000)
 }
 
 @[test]
 pub fn video_constants_limit: () :bool {
     set ok = true :bool mut
-    if video::window_flag_fullscreen() < 0 { set ok = false }
-    if video::window_flag_fullscreen() != video::window_flag_fullscreen() { set ok = false }
-    if video::window_flag_opengl() < 0 { set ok = false }
-    if video::window_flag_opengl() != video::window_flag_opengl() { set ok = false }
-    if video::window_flag_hidden() < 0 { set ok = false }
-    if video::window_flag_hidden() != video::window_flag_hidden() { set ok = false }
-    if video::window_flag_borderless() < 0 { set ok = false }
-    if video::window_flag_borderless() != video::window_flag_borderless() { set ok = false }
-    if video::window_flag_resizable() < 0 { set ok = false }
-    if video::window_flag_resizable() != video::window_flag_resizable() { set ok = false }
-    if video::window_flag_minimized() < 0 { set ok = false }
-    if video::window_flag_minimized() != video::window_flag_minimized() { set ok = false }
-    if video::window_flag_maximized() < 0 { set ok = false }
-    if video::window_flag_maximized() != video::window_flag_maximized() { set ok = false }
-    if video::window_flag_mouse_grabbed() < 0 { set ok = false }
-    if video::window_flag_mouse_grabbed() != video::window_flag_mouse_grabbed() { set ok = false }
-    if video::window_flag_input_focus() < 0 { set ok = false }
-    if video::window_flag_input_focus() != video::window_flag_input_focus() { set ok = false }
-    if video::window_flag_mouse_focus() < 0 { set ok = false }
-    if video::window_flag_mouse_focus() != video::window_flag_mouse_focus() { set ok = false }
-    if video::window_flag_always_on_top() < 0 { set ok = false }
-    if video::window_flag_always_on_top() != video::window_flag_always_on_top() { set ok = false }
-    if video::window_flag_utility() < 0 { set ok = false }
-    if video::window_flag_utility() != video::window_flag_utility() { set ok = false }
-    if video::window_flag_tooltip() < 0 { set ok = false }
-    if video::window_flag_tooltip() != video::window_flag_tooltip() { set ok = false }
-    if video::window_flag_popup_menu() < 0 { set ok = false }
-    if video::window_flag_popup_menu() != video::window_flag_popup_menu() { set ok = false }
-    if video::window_flag_vulkan() < 0 { set ok = false }
-    if video::window_flag_vulkan() != video::window_flag_vulkan() { set ok = false }
-    if video::window_flag_transparent() < 0 { set ok = false }
-    if video::window_flag_transparent() != video::window_flag_transparent() { set ok = false }
-    if video::window_flag_high_pi_display() < 0 { set ok = false }
-    if video::window_flag_high_pi_display() != video::window_flag_high_pi_display() { set ok = false }
+    if video::window::flag::fullscreen() < 0 { set ok = false }
+    if video::window::flag::fullscreen() != video::window::flag::fullscreen() { set ok = false }
+    if video::window::flag::opengl() < 0 { set ok = false }
+    if video::window::flag::opengl() != video::window::flag::opengl() { set ok = false }
+    if video::window::flag::hidden() < 0 { set ok = false }
+    if video::window::flag::hidden() != video::window::flag::hidden() { set ok = false }
+    if video::window::flag::borderless() < 0 { set ok = false }
+    if video::window::flag::borderless() != video::window::flag::borderless() { set ok = false }
+    if video::window::flag::resizable() < 0 { set ok = false }
+    if video::window::flag::resizable() != video::window::flag::resizable() { set ok = false }
+    if video::window::flag::minimized() < 0 { set ok = false }
+    if video::window::flag::minimized() != video::window::flag::minimized() { set ok = false }
+    if video::window::flag::maximized() < 0 { set ok = false }
+    if video::window::flag::maximized() != video::window::flag::maximized() { set ok = false }
+    if video::window::flag::mouse::grabbed() < 0 { set ok = false }
+    if video::window::flag::mouse::grabbed() != video::window::flag::mouse::grabbed() { set ok = false }
+    if video::window::flag::input::focus() < 0 { set ok = false }
+    if video::window::flag::input::focus() != video::window::flag::input::focus() { set ok = false }
+    if video::window::flag::mouse::focus() < 0 { set ok = false }
+    if video::window::flag::mouse::focus() != video::window::flag::mouse::focus() { set ok = false }
+    if video::window::flag::always::on::top() < 0 { set ok = false }
+    if video::window::flag::always::on::top() != video::window::flag::always::on::top() { set ok = false }
+    if video::window::flag::utility() < 0 { set ok = false }
+    if video::window::flag::utility() != video::window::flag::utility() { set ok = false }
+    if video::window::flag::tooltip() < 0 { set ok = false }
+    if video::window::flag::tooltip() != video::window::flag::tooltip() { set ok = false }
+    if video::window::flag::popup::menu() < 0 { set ok = false }
+    if video::window::flag::popup::menu() != video::window::flag::popup::menu() { set ok = false }
+    if video::window::flag::vulkan() < 0 { set ok = false }
+    if video::window::flag::vulkan() != video::window::flag::vulkan() { set ok = false }
+    if video::window::flag::transparent() < 0 { set ok = false }
+    if video::window::flag::transparent() != video::window::flag::transparent() { set ok = false }
+    if video::window::flag::high::pi::display() < 0 { set ok = false }
+    if video::window::flag::high::pi::display() != video::window::flag::high::pi::display() { set ok = false }
     return use! harness::check("video::constants/limit", ok)
 }
 
 @[test]
 pub fn video_constants_anomaly: () :bool {
     set ok = true :bool mut
-    if video::window_flag_fullscreen() != video::window_flag_fullscreen() { set ok = false }
-    if video::window_flag_opengl() != video::window_flag_opengl() { set ok = false }
-    if video::window_flag_hidden() != video::window_flag_hidden() { set ok = false }
-    if video::window_flag_borderless() != video::window_flag_borderless() { set ok = false }
-    if video::window_flag_resizable() != video::window_flag_resizable() { set ok = false }
-    if video::window_flag_minimized() != video::window_flag_minimized() { set ok = false }
-    if video::window_flag_maximized() != video::window_flag_maximized() { set ok = false }
-    if video::window_flag_mouse_grabbed() != video::window_flag_mouse_grabbed() { set ok = false }
-    if video::window_flag_input_focus() != video::window_flag_input_focus() { set ok = false }
-    if video::window_flag_mouse_focus() != video::window_flag_mouse_focus() { set ok = false }
-    if video::window_flag_always_on_top() != video::window_flag_always_on_top() { set ok = false }
-    if video::window_flag_utility() != video::window_flag_utility() { set ok = false }
-    if video::window_flag_tooltip() != video::window_flag_tooltip() { set ok = false }
-    if video::window_flag_popup_menu() != video::window_flag_popup_menu() { set ok = false }
-    if video::window_flag_vulkan() != video::window_flag_vulkan() { set ok = false }
-    if video::window_flag_transparent() != video::window_flag_transparent() { set ok = false }
-    if video::window_flag_high_pi_display() != video::window_flag_high_pi_display() { set ok = false }
+    if video::window::flag::fullscreen() != video::window::flag::fullscreen() { set ok = false }
+    if video::window::flag::opengl() != video::window::flag::opengl() { set ok = false }
+    if video::window::flag::hidden() != video::window::flag::hidden() { set ok = false }
+    if video::window::flag::borderless() != video::window::flag::borderless() { set ok = false }
+    if video::window::flag::resizable() != video::window::flag::resizable() { set ok = false }
+    if video::window::flag::minimized() != video::window::flag::minimized() { set ok = false }
+    if video::window::flag::maximized() != video::window::flag::maximized() { set ok = false }
+    if video::window::flag::mouse::grabbed() != video::window::flag::mouse::grabbed() { set ok = false }
+    if video::window::flag::input::focus() != video::window::flag::input::focus() { set ok = false }
+    if video::window::flag::mouse::focus() != video::window::flag::mouse::focus() { set ok = false }
+    if video::window::flag::always::on::top() != video::window::flag::always::on::top() { set ok = false }
+    if video::window::flag::utility() != video::window::flag::utility() { set ok = false }
+    if video::window::flag::tooltip() != video::window::flag::tooltip() { set ok = false }
+    if video::window::flag::popup::menu() != video::window::flag::popup::menu() { set ok = false }
+    if video::window::flag::vulkan() != video::window::flag::vulkan() { set ok = false }
+    if video::window::flag::transparent() != video::window::flag::transparent() { set ok = false }
+    if video::window::flag::high::pi::display() != video::window::flag::high::pi::display() { set ok = false }
     use! harness::anomaly("symbols/sdl3_video", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
     return use! harness::check("video::constants/anomaly", ok)
 }

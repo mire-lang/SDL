@@ -3,61 +3,61 @@ load! /tests/_support/harness
 
 @[test]
 pub fn structs_rect_size_success: () :bool {
-    return use! harness::check("structs::rect_size", structs::rect_size() == 16)
+    return use! harness::check("structs::rect::size", structs::rect::size() == 16)
 }
 
 @[test]
 pub fn structs_frect_size_success: () :bool {
-    return use! harness::check("structs::frect_size", structs::frect_size() == 16)
+    return use! harness::check("structs::frect::size", structs::frect::size() == 16)
 }
 
 @[test]
 pub fn structs_point_size_success: () :bool {
-    return use! harness::check("structs::point_size", structs::point_size() == 8)
+    return use! harness::check("structs::point::size", structs::point::size() == 8)
 }
 
 @[test]
 pub fn structs_fpoint_size_success: () :bool {
-    return use! harness::check("structs::fpoint_size", structs::fpoint_size() == 8)
+    return use! harness::check("structs::fpoint::size", structs::fpoint::size() == 8)
 }
 
 @[test]
 pub fn structs_color_size_success: () :bool {
-    return use! harness::check("structs::color_size", structs::color_size() == 4)
+    return use! harness::check("structs::color::size", structs::color::size() == 4)
 }
 
 @[test]
 pub fn structs_rect_invalid_success: () :bool {
-    return use! harness::check("structs::rect_invalid", structs::rect_invalid() == 0)
+    return use! harness::check("structs::rect::invalid", structs::rect::invalid() == 0)
 }
 
 @[test]
 pub fn structs_constants_limit: () :bool {
     set ok = true :bool mut
-    if structs::rect_size() < 0 { set ok = false }
-    if structs::rect_size() != structs::rect_size() { set ok = false }
-    if structs::frect_size() < 0 { set ok = false }
-    if structs::frect_size() != structs::frect_size() { set ok = false }
-    if structs::point_size() < 0 { set ok = false }
-    if structs::point_size() != structs::point_size() { set ok = false }
-    if structs::fpoint_size() < 0 { set ok = false }
-    if structs::fpoint_size() != structs::fpoint_size() { set ok = false }
-    if structs::color_size() < 0 { set ok = false }
-    if structs::color_size() != structs::color_size() { set ok = false }
-    if structs::rect_invalid() < 0 { set ok = false }
-    if structs::rect_invalid() != structs::rect_invalid() { set ok = false }
+    if structs::rect::size() < 0 { set ok = false }
+    if structs::rect::size() != structs::rect::size() { set ok = false }
+    if structs::frect::size() < 0 { set ok = false }
+    if structs::frect::size() != structs::frect::size() { set ok = false }
+    if structs::point::size() < 0 { set ok = false }
+    if structs::point::size() != structs::point::size() { set ok = false }
+    if structs::fpoint::size() < 0 { set ok = false }
+    if structs::fpoint::size() != structs::fpoint::size() { set ok = false }
+    if structs::color::size() < 0 { set ok = false }
+    if structs::color::size() != structs::color::size() { set ok = false }
+    if structs::rect::invalid() < 0 { set ok = false }
+    if structs::rect::invalid() != structs::rect::invalid() { set ok = false }
     return use! harness::check("structs::constants/limit", ok)
 }
 
 @[test]
 pub fn structs_constants_anomaly: () :bool {
     set ok = true :bool mut
-    if structs::rect_size() != structs::rect_size() { set ok = false }
-    if structs::frect_size() != structs::frect_size() { set ok = false }
-    if structs::point_size() != structs::point_size() { set ok = false }
-    if structs::fpoint_size() != structs::fpoint_size() { set ok = false }
-    if structs::color_size() != structs::color_size() { set ok = false }
-    if structs::rect_invalid() != structs::rect_invalid() { set ok = false }
+    if structs::rect::size() != structs::rect::size() { set ok = false }
+    if structs::frect::size() != structs::frect::size() { set ok = false }
+    if structs::point::size() != structs::point::size() { set ok = false }
+    if structs::fpoint::size() != structs::fpoint::size() { set ok = false }
+    if structs::color::size() != structs::color::size() { set ok = false }
+    if structs::rect::invalid() != structs::rect::invalid() { set ok = false }
     use! harness::anomaly("symbols/sdl3_structs", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
     return use! harness::check("structs::constants/anomaly", ok)
 }
