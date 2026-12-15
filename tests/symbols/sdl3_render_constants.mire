@@ -1,0 +1,167 @@
+load sdl::sdl3::render
+load! /tests/_support/harness
+
+@[test]
+pub fn render_texture_access_static_success: () :bool {
+    return use! harness::check("render::texture::access::static", render::texture::access::static() == 0)
+}
+
+@[test]
+pub fn render_texture_access_streaming_success: () :bool {
+    return use! harness::check("render::texture::access::streaming", render::texture::access::streaming() == 1)
+}
+
+@[test]
+pub fn render_texture_access_target_success: () :bool {
+    return use! harness::check("render::texture::access::target", render::texture::access::target() == 2)
+}
+
+@[test]
+pub fn render_pixel_format_rgba8888_success: () :bool {
+    return use! harness::check("render::pixel::format::rgba8888", render::pixel::format::rgba8888() == 372645892)
+}
+
+@[test]
+pub fn render_pixel_format_bgra8888_success: () :bool {
+    return use! harness::check("render::pixel::format::bgra8888", render::pixel::format::bgra8888() == 376840196)
+}
+
+@[test]
+pub fn render_pixel_format_rgb24_success: () :bool {
+    return use! harness::check("render::pixel::format::rgb24", render::pixel::format::rgb24() == 386127691)
+}
+
+@[test]
+pub fn render_pixel_format_bgr24_success: () :bool {
+    return use! harness::check("render::pixel::format::bgr24", render::pixel::format::bgr24() == 390331915)
+}
+
+@[test]
+pub fn render_blend_mode_none_success: () :bool {
+    return use! harness::check("render::blend::mode::none", render::blend::mode::none() == 0)
+}
+
+@[test]
+pub fn render_blend_mode_blend_success: () :bool {
+    return use! harness::check("render::blend::mode::blend", render::blend::mode::blend() == 1)
+}
+
+@[test]
+pub fn render_blend_mode_add_success: () :bool {
+    return use! harness::check("render::blend::mode::add", render::blend::mode::add() == 2)
+}
+
+@[test]
+pub fn render_blend_mode_mod_success: () :bool {
+    return use! harness::check("render::blend::mode::mod", render::blend::mode::mod() == 4)
+}
+
+@[test]
+pub fn render_blend_mode_mul_success: () :bool {
+    return use! harness::check("render::blend::mode::mul", render::blend::mode::mul() == 8)
+}
+
+@[test]
+pub fn render_logical_presentation_disabled_success: () :bool {
+    return use! harness::check("render::logical::presentation::disabled", render::logical::presentation::disabled() == 0)
+}
+
+@[test]
+pub fn render_logical_presentation_stretch_success: () :bool {
+    return use! harness::check("render::logical::presentation::stretch", render::logical::presentation::stretch() == 1)
+}
+
+@[test]
+pub fn render_logical_presentation_letterbox_success: () :bool {
+    return use! harness::check("render::logical::presentation::letterbox", render::logical::presentation::letterbox() == 2)
+}
+
+@[test]
+pub fn render_logical_presentation_overscan_success: () :bool {
+    return use! harness::check("render::logical::presentation::overscan", render::logical::presentation::overscan() == 3)
+}
+
+@[test]
+pub fn render_logical_presentation_integer_scale_success: () :bool {
+    return use! harness::check("render::logical::presentation::integer::scale", render::logical::presentation::integer::scale() == 4)
+}
+
+@[test]
+pub fn render_vertex_size_success: () :bool {
+    return use! harness::check("render::vertex::size", render::vertex::size() == 32)
+}
+
+@[test]
+pub fn render_fpoint_size_success: () :bool {
+    return use! harness::check("render::fpoint::size", render::fpoint::size() == 8)
+}
+
+@[test]
+pub fn render_constants_limit: () :bool {
+    set ok = true :bool mut
+    if render::texture::access::static() < 0 { set ok = false }
+    if render::texture::access::static() != render::texture::access::static() { set ok = false }
+    if render::texture::access::streaming() < 0 { set ok = false }
+    if render::texture::access::streaming() != render::texture::access::streaming() { set ok = false }
+    if render::texture::access::target() < 0 { set ok = false }
+    if render::texture::access::target() != render::texture::access::target() { set ok = false }
+    if render::pixel::format::rgba8888() < 0 { set ok = false }
+    if render::pixel::format::rgba8888() != render::pixel::format::rgba8888() { set ok = false }
+    if render::pixel::format::bgra8888() < 0 { set ok = false }
+    if render::pixel::format::bgra8888() != render::pixel::format::bgra8888() { set ok = false }
+    if render::pixel::format::rgb24() < 0 { set ok = false }
+    if render::pixel::format::rgb24() != render::pixel::format::rgb24() { set ok = false }
+    if render::pixel::format::bgr24() < 0 { set ok = false }
+    if render::pixel::format::bgr24() != render::pixel::format::bgr24() { set ok = false }
+    if render::blend::mode::none() < 0 { set ok = false }
+    if render::blend::mode::none() != render::blend::mode::none() { set ok = false }
+    if render::blend::mode::blend() < 0 { set ok = false }
+    if render::blend::mode::blend() != render::blend::mode::blend() { set ok = false }
+    if render::blend::mode::add() < 0 { set ok = false }
+    if render::blend::mode::add() != render::blend::mode::add() { set ok = false }
+    if render::blend::mode::mod() < 0 { set ok = false }
+    if render::blend::mode::mod() != render::blend::mode::mod() { set ok = false }
+    if render::blend::mode::mul() < 0 { set ok = false }
+    if render::blend::mode::mul() != render::blend::mode::mul() { set ok = false }
+    if render::logical::presentation::disabled() < 0 { set ok = false }
+    if render::logical::presentation::disabled() != render::logical::presentation::disabled() { set ok = false }
+    if render::logical::presentation::stretch() < 0 { set ok = false }
+    if render::logical::presentation::stretch() != render::logical::presentation::stretch() { set ok = false }
+    if render::logical::presentation::letterbox() < 0 { set ok = false }
+    if render::logical::presentation::letterbox() != render::logical::presentation::letterbox() { set ok = false }
+    if render::logical::presentation::overscan() < 0 { set ok = false }
+    if render::logical::presentation::overscan() != render::logical::presentation::overscan() { set ok = false }
+    if render::logical::presentation::integer::scale() < 0 { set ok = false }
+    if render::logical::presentation::integer::scale() != render::logical::presentation::integer::scale() { set ok = false }
+    if render::vertex::size() < 0 { set ok = false }
+    if render::vertex::size() != render::vertex::size() { set ok = false }
+    if render::fpoint::size() < 0 { set ok = false }
+    if render::fpoint::size() != render::fpoint::size() { set ok = false }
+    return use! harness::check("render::constants/limit", ok)
+}
+
+@[test]
+pub fn render_constants_anomaly: () :bool {
+    set ok = true :bool mut
+    if render::texture::access::static() != render::texture::access::static() { set ok = false }
+    if render::texture::access::streaming() != render::texture::access::streaming() { set ok = false }
+    if render::texture::access::target() != render::texture::access::target() { set ok = false }
+    if render::pixel::format::rgba8888() != render::pixel::format::rgba8888() { set ok = false }
+    if render::pixel::format::bgra8888() != render::pixel::format::bgra8888() { set ok = false }
+    if render::pixel::format::rgb24() != render::pixel::format::rgb24() { set ok = false }
+    if render::pixel::format::bgr24() != render::pixel::format::bgr24() { set ok = false }
+    if render::blend::mode::none() != render::blend::mode::none() { set ok = false }
+    if render::blend::mode::blend() != render::blend::mode::blend() { set ok = false }
+    if render::blend::mode::add() != render::blend::mode::add() { set ok = false }
+    if render::blend::mode::mod() != render::blend::mode::mod() { set ok = false }
+    if render::blend::mode::mul() != render::blend::mode::mul() { set ok = false }
+    if render::logical::presentation::disabled() != render::logical::presentation::disabled() { set ok = false }
+    if render::logical::presentation::stretch() != render::logical::presentation::stretch() { set ok = false }
+    if render::logical::presentation::letterbox() != render::logical::presentation::letterbox() { set ok = false }
+    if render::logical::presentation::overscan() != render::logical::presentation::overscan() { set ok = false }
+    if render::logical::presentation::integer::scale() != render::logical::presentation::integer::scale() { set ok = false }
+    if render::vertex::size() != render::vertex::size() { set ok = false }
+    if render::fpoint::size() != render::fpoint::size() { set ok = false }
+    use! harness::anomaly("symbols/sdl3_render", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
+    return use! harness::check("render::constants/anomaly", ok)
+}

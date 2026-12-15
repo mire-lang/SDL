@@ -1,0 +1,719 @@
+load sdl::sdl3::keyboard
+load! /tests/_support/harness
+
+@[test]
+pub fn keyboard_mod_none_success: () :bool {
+    return use! harness::check("keyboard::mod::none", keyboard::mod::none() == 0x0000)
+}
+
+@[test]
+pub fn keyboard_mod_left_shift_success: () :bool {
+    return use! harness::check("keyboard::mod::left::shift", keyboard::mod::left::shift() == 0x0001)
+}
+
+@[test]
+pub fn keyboard_mod_right_shift_success: () :bool {
+    return use! harness::check("keyboard::mod::right::shift", keyboard::mod::right::shift() == 0x0002)
+}
+
+@[test]
+pub fn keyboard_mod_left_ctrl_success: () :bool {
+    return use! harness::check("keyboard::mod::left::ctrl", keyboard::mod::left::ctrl() == 0x0040)
+}
+
+@[test]
+pub fn keyboard_mod_right_ctrl_success: () :bool {
+    return use! harness::check("keyboard::mod::right::ctrl", keyboard::mod::right::ctrl() == 0x0080)
+}
+
+@[test]
+pub fn keyboard_mod_left_alt_success: () :bool {
+    return use! harness::check("keyboard::mod::left::alt", keyboard::mod::left::alt() == 0x0100)
+}
+
+@[test]
+pub fn keyboard_mod_right_alt_success: () :bool {
+    return use! harness::check("keyboard::mod::right::alt", keyboard::mod::right::alt() == 0x0200)
+}
+
+@[test]
+pub fn keyboard_mod_shift_success: () :bool {
+    return use! harness::check("keyboard::mod::shift", keyboard::mod::shift() == 0x0003)
+}
+
+@[test]
+pub fn keyboard_mod_ctrl_success: () :bool {
+    return use! harness::check("keyboard::mod::ctrl", keyboard::mod::ctrl() == 0x00C0)
+}
+
+@[test]
+pub fn keyboard_mod_alt_success: () :bool {
+    return use! harness::check("keyboard::mod::alt", keyboard::mod::alt() == 0x0300)
+}
+
+@[test]
+pub fn keyboard_key_a_success: () :bool {
+    return use! harness::check("keyboard::key::a", keyboard::key::a() == 0x00000061)
+}
+
+@[test]
+pub fn keyboard_key_b_success: () :bool {
+    return use! harness::check("keyboard::key::b", keyboard::key::b() == 0x00000062)
+}
+
+@[test]
+pub fn keyboard_key_c_success: () :bool {
+    return use! harness::check("keyboard::key::c", keyboard::key::c() == 0x00000063)
+}
+
+@[test]
+pub fn keyboard_key_d_success: () :bool {
+    return use! harness::check("keyboard::key::d", keyboard::key::d() == 0x00000064)
+}
+
+@[test]
+pub fn keyboard_key_e_success: () :bool {
+    return use! harness::check("keyboard::key::e", keyboard::key::e() == 0x00000065)
+}
+
+@[test]
+pub fn keyboard_key_f_success: () :bool {
+    return use! harness::check("keyboard::key::f", keyboard::key::f() == 0x00000066)
+}
+
+@[test]
+pub fn keyboard_key_g_success: () :bool {
+    return use! harness::check("keyboard::key::g", keyboard::key::g() == 0x00000067)
+}
+
+@[test]
+pub fn keyboard_key_h_success: () :bool {
+    return use! harness::check("keyboard::key::h", keyboard::key::h() == 0x00000068)
+}
+
+@[test]
+pub fn keyboard_key_i_success: () :bool {
+    return use! harness::check("keyboard::key::i", keyboard::key::i() == 0x00000069)
+}
+
+@[test]
+pub fn keyboard_key_j_success: () :bool {
+    return use! harness::check("keyboard::key::j", keyboard::key::j() == 0x0000006a)
+}
+
+@[test]
+pub fn keyboard_key_k_success: () :bool {
+    return use! harness::check("keyboard::key::k", keyboard::key::k() == 0x0000006b)
+}
+
+@[test]
+pub fn keyboard_key_l_success: () :bool {
+    return use! harness::check("keyboard::key::l", keyboard::key::l() == 0x0000006c)
+}
+
+@[test]
+pub fn keyboard_key_m_success: () :bool {
+    return use! harness::check("keyboard::key::m", keyboard::key::m() == 0x0000006d)
+}
+
+@[test]
+pub fn keyboard_key_n_success: () :bool {
+    return use! harness::check("keyboard::key::n", keyboard::key::n() == 0x0000006e)
+}
+
+@[test]
+pub fn keyboard_key_o_success: () :bool {
+    return use! harness::check("keyboard::key::o", keyboard::key::o() == 0x0000006f)
+}
+
+@[test]
+pub fn keyboard_key_p_success: () :bool {
+    return use! harness::check("keyboard::key::p", keyboard::key::p() == 0x00000070)
+}
+
+@[test]
+pub fn keyboard_key_q_success: () :bool {
+    return use! harness::check("keyboard::key::q", keyboard::key::q() == 0x00000071)
+}
+
+@[test]
+pub fn keyboard_key_r_success: () :bool {
+    return use! harness::check("keyboard::key::r", keyboard::key::r() == 0x00000072)
+}
+
+@[test]
+pub fn keyboard_key_s_success: () :bool {
+    return use! harness::check("keyboard::key::s", keyboard::key::s() == 0x00000073)
+}
+
+@[test]
+pub fn keyboard_key_t_success: () :bool {
+    return use! harness::check("keyboard::key::t", keyboard::key::t() == 0x00000074)
+}
+
+@[test]
+pub fn keyboard_key_u_success: () :bool {
+    return use! harness::check("keyboard::key::u", keyboard::key::u() == 0x00000075)
+}
+
+@[test]
+pub fn keyboard_key_v_success: () :bool {
+    return use! harness::check("keyboard::key::v", keyboard::key::v() == 0x00000076)
+}
+
+@[test]
+pub fn keyboard_key_w_success: () :bool {
+    return use! harness::check("keyboard::key::w", keyboard::key::w() == 0x00000077)
+}
+
+@[test]
+pub fn keyboard_key_x_success: () :bool {
+    return use! harness::check("keyboard::key::x", keyboard::key::x() == 0x00000078)
+}
+
+@[test]
+pub fn keyboard_key_y_success: () :bool {
+    return use! harness::check("keyboard::key::y", keyboard::key::y() == 0x00000079)
+}
+
+@[test]
+pub fn keyboard_key_z_success: () :bool {
+    return use! harness::check("keyboard::key::z", keyboard::key::z() == 0x0000007a)
+}
+
+@[test]
+pub fn keyboard_key_0_success: () :bool {
+    return use! harness::check("keyboard::key::zero", keyboard::key::zero() == 0x00000030)
+}
+
+@[test]
+pub fn keyboard_key_1_success: () :bool {
+    return use! harness::check("keyboard::key::one", keyboard::key::one() == 0x00000031)
+}
+
+@[test]
+pub fn keyboard_key_2_success: () :bool {
+    return use! harness::check("keyboard::key::two", keyboard::key::two() == 0x00000032)
+}
+
+@[test]
+pub fn keyboard_key_3_success: () :bool {
+    return use! harness::check("keyboard::key::three", keyboard::key::three() == 0x00000033)
+}
+
+@[test]
+pub fn keyboard_key_4_success: () :bool {
+    return use! harness::check("keyboard::key::four", keyboard::key::four() == 0x00000034)
+}
+
+@[test]
+pub fn keyboard_key_5_success: () :bool {
+    return use! harness::check("keyboard::key::five", keyboard::key::five() == 0x00000035)
+}
+
+@[test]
+pub fn keyboard_key_6_success: () :bool {
+    return use! harness::check("keyboard::key::six", keyboard::key::six() == 0x00000036)
+}
+
+@[test]
+pub fn keyboard_key_7_success: () :bool {
+    return use! harness::check("keyboard::key::seven", keyboard::key::seven() == 0x00000037)
+}
+
+@[test]
+pub fn keyboard_key_8_success: () :bool {
+    return use! harness::check("keyboard::key::eight", keyboard::key::eight() == 0x00000038)
+}
+
+@[test]
+pub fn keyboard_key_9_success: () :bool {
+    return use! harness::check("keyboard::key::nine", keyboard::key::nine() == 0x00000039)
+}
+
+@[test]
+pub fn keyboard_key_space_success: () :bool {
+    return use! harness::check("keyboard::key::space", keyboard::key::space() == 0x00000020)
+}
+
+@[test]
+pub fn keyboard_key_return_success: () :bool {
+    return use! harness::check("keyboard::key::return", keyboard::key::return() == 0x0000000d)
+}
+
+@[test]
+pub fn keyboard_key_backspace_success: () :bool {
+    return use! harness::check("keyboard::key::backspace", keyboard::key::backspace() == 0x00000008)
+}
+
+@[test]
+pub fn keyboard_key_tab_success: () :bool {
+    return use! harness::check("keyboard::key::tab", keyboard::key::tab() == 0x00000009)
+}
+
+@[test]
+pub fn keyboard_key_escape_success: () :bool {
+    return use! harness::check("keyboard::key::escape", keyboard::key::escape() == 0x0000001b)
+}
+
+@[test]
+pub fn keyboard_key_delete_success: () :bool {
+    return use! harness::check("keyboard::key::delete", keyboard::key::delete() == 0x0000007f)
+}
+
+@[test]
+pub fn keyboard_key_backslash_success: () :bool {
+    return use! harness::check("keyboard::key::backslash", keyboard::key::backslash() == 0x0000005c)
+}
+
+@[test]
+pub fn keyboard_key_backslash_shift_success: () :bool {
+    return use! harness::check("keyboard::key::backslash::shift", keyboard::key::backslash::shift() == 0x0000007c)
+}
+
+@[test]
+pub fn keyboard_key_backspace_del_success: () :bool {
+    return use! harness::check("keyboard::key::backspace::del", keyboard::key::backspace::del() == 0x0000007f)
+}
+
+@[test]
+pub fn keyboard_key_insert_success: () :bool {
+    return use! harness::check("keyboard::key::insert", keyboard::key::insert() == 0x40000222)
+}
+
+@[test]
+pub fn keyboard_key_home_success: () :bool {
+    return use! harness::check("keyboard::key::home", keyboard::key::home() == 0x4000004a)
+}
+
+@[test]
+pub fn keyboard_key_end_success: () :bool {
+    return use! harness::check("keyboard::key::end", keyboard::key::end() == 0x4000004d)
+}
+
+@[test]
+pub fn keyboard_key_pageup_success: () :bool {
+    return use! harness::check("keyboard::key::pageup", keyboard::key::pageup() == 0x4000004b)
+}
+
+@[test]
+pub fn keyboard_key_pagedown_success: () :bool {
+    return use! harness::check("keyboard::key::pagedown", keyboard::key::pagedown() == 0x4000004e)
+}
+
+@[test]
+pub fn keyboard_key_left_success: () :bool {
+    return use! harness::check("keyboard::key::left", keyboard::key::left() == 0x40000050)
+}
+
+@[test]
+pub fn keyboard_key_right_success: () :bool {
+    return use! harness::check("keyboard::key::right", keyboard::key::right() == 0x4000004f)
+}
+
+@[test]
+pub fn keyboard_key_up_success: () :bool {
+    return use! harness::check("keyboard::key::up", keyboard::key::up() == 0x40000052)
+}
+
+@[test]
+pub fn keyboard_key_down_success: () :bool {
+    return use! harness::check("keyboard::key::down", keyboard::key::down() == 0x40000051)
+}
+
+@[test]
+pub fn keyboard_key_f1_success: () :bool {
+    return use! harness::check("keyboard::key::f1", keyboard::key::f1() == 0x4000003a)
+}
+
+@[test]
+pub fn keyboard_key_f2_success: () :bool {
+    return use! harness::check("keyboard::key::f2", keyboard::key::f2() == 0x4000003b)
+}
+
+@[test]
+pub fn keyboard_key_f3_success: () :bool {
+    return use! harness::check("keyboard::key::f3", keyboard::key::f3() == 0x4000003c)
+}
+
+@[test]
+pub fn keyboard_key_f4_success: () :bool {
+    return use! harness::check("keyboard::key::f4", keyboard::key::f4() == 0x4000003d)
+}
+
+@[test]
+pub fn keyboard_key_f5_success: () :bool {
+    return use! harness::check("keyboard::key::f5", keyboard::key::f5() == 0x4000003e)
+}
+
+@[test]
+pub fn keyboard_key_f6_success: () :bool {
+    return use! harness::check("keyboard::key::f6", keyboard::key::f6() == 0x4000003f)
+}
+
+@[test]
+pub fn keyboard_key_f7_success: () :bool {
+    return use! harness::check("keyboard::key::f7", keyboard::key::f7() == 0x40000040)
+}
+
+@[test]
+pub fn keyboard_key_f8_success: () :bool {
+    return use! harness::check("keyboard::key::f8", keyboard::key::f8() == 0x40000041)
+}
+
+@[test]
+pub fn keyboard_key_f9_success: () :bool {
+    return use! harness::check("keyboard::key::f9", keyboard::key::f9() == 0x40000042)
+}
+
+@[test]
+pub fn keyboard_key_f10_success: () :bool {
+    return use! harness::check("keyboard::key::f10", keyboard::key::f10() == 0x40000043)
+}
+
+@[test]
+pub fn keyboard_key_f11_success: () :bool {
+    return use! harness::check("keyboard::key::f11", keyboard::key::f11() == 0x40000044)
+}
+
+@[test]
+pub fn keyboard_key_f12_success: () :bool {
+    return use! harness::check("keyboard::key::f12", keyboard::key::f12() == 0x40000045)
+}
+
+@[test]
+pub fn keyboard_key_colon_success: () :bool {
+    return use! harness::check("keyboard::key::colon", keyboard::key::colon() == 0x0000003a)
+}
+
+@[test]
+pub fn keyboard_key_semicolon_success: () :bool {
+    return use! harness::check("keyboard::key::semicolon", keyboard::key::semicolon() == 0x0000003b)
+}
+
+@[test]
+pub fn keyboard_key_comma_success: () :bool {
+    return use! harness::check("keyboard::key::comma", keyboard::key::comma() == 0x0000002c)
+}
+
+@[test]
+pub fn keyboard_key_period_success: () :bool {
+    return use! harness::check("keyboard::key::period", keyboard::key::period() == 0x0000002e)
+}
+
+@[test]
+pub fn keyboard_key_slash_success: () :bool {
+    return use! harness::check("keyboard::key::slash", keyboard::key::slash() == 0x0000002f)
+}
+
+@[test]
+pub fn keyboard_key_plus_success: () :bool {
+    return use! harness::check("keyboard::key::plus", keyboard::key::plus() == 0x0000003d)
+}
+
+@[test]
+pub fn keyboard_key_minus_success: () :bool {
+    return use! harness::check("keyboard::key::minus", keyboard::key::minus() == 0x0000002d)
+}
+
+@[test]
+pub fn keyboard_key_equals_success: () :bool {
+    return use! harness::check("keyboard::key::equals", keyboard::key::equals() == 0x0000003d)
+}
+
+@[test]
+pub fn keyboard_key_leftbracket_success: () :bool {
+    return use! harness::check("keyboard::key::leftbracket", keyboard::key::leftbracket() == 0x0000005b)
+}
+
+@[test]
+pub fn keyboard_key_rightbracket_success: () :bool {
+    return use! harness::check("keyboard::key::rightbracket", keyboard::key::rightbracket() == 0x0000005d)
+}
+
+@[test]
+pub fn keyboard_key_quote_success: () :bool {
+    return use! harness::check("keyboard::key::quote", keyboard::key::quote() == 0x00000027)
+}
+
+@[test]
+pub fn keyboard_key_backquote_success: () :bool {
+    return use! harness::check("keyboard::key::backquote", keyboard::key::backquote() == 0x00000060)
+}
+
+@[test]
+pub fn keyboard_constants_limit: () :bool {
+    set ok = true :bool mut
+    if keyboard::mod::none() < 0 { set ok = false }
+    if keyboard::mod::none() != keyboard::mod::none() { set ok = false }
+    if keyboard::mod::left::shift() < 0 { set ok = false }
+    if keyboard::mod::left::shift() != keyboard::mod::left::shift() { set ok = false }
+    if keyboard::mod::right::shift() < 0 { set ok = false }
+    if keyboard::mod::right::shift() != keyboard::mod::right::shift() { set ok = false }
+    if keyboard::mod::left::ctrl() < 0 { set ok = false }
+    if keyboard::mod::left::ctrl() != keyboard::mod::left::ctrl() { set ok = false }
+    if keyboard::mod::right::ctrl() < 0 { set ok = false }
+    if keyboard::mod::right::ctrl() != keyboard::mod::right::ctrl() { set ok = false }
+    if keyboard::mod::left::alt() < 0 { set ok = false }
+    if keyboard::mod::left::alt() != keyboard::mod::left::alt() { set ok = false }
+    if keyboard::mod::right::alt() < 0 { set ok = false }
+    if keyboard::mod::right::alt() != keyboard::mod::right::alt() { set ok = false }
+    if keyboard::mod::shift() < 0 { set ok = false }
+    if keyboard::mod::shift() != keyboard::mod::shift() { set ok = false }
+    if keyboard::mod::ctrl() < 0 { set ok = false }
+    if keyboard::mod::ctrl() != keyboard::mod::ctrl() { set ok = false }
+    if keyboard::mod::alt() < 0 { set ok = false }
+    if keyboard::mod::alt() != keyboard::mod::alt() { set ok = false }
+    if keyboard::key::a() < 0 { set ok = false }
+    if keyboard::key::a() != keyboard::key::a() { set ok = false }
+    if keyboard::key::b() < 0 { set ok = false }
+    if keyboard::key::b() != keyboard::key::b() { set ok = false }
+    if keyboard::key::c() < 0 { set ok = false }
+    if keyboard::key::c() != keyboard::key::c() { set ok = false }
+    if keyboard::key::d() < 0 { set ok = false }
+    if keyboard::key::d() != keyboard::key::d() { set ok = false }
+    if keyboard::key::e() < 0 { set ok = false }
+    if keyboard::key::e() != keyboard::key::e() { set ok = false }
+    if keyboard::key::f() < 0 { set ok = false }
+    if keyboard::key::f() != keyboard::key::f() { set ok = false }
+    if keyboard::key::g() < 0 { set ok = false }
+    if keyboard::key::g() != keyboard::key::g() { set ok = false }
+    if keyboard::key::h() < 0 { set ok = false }
+    if keyboard::key::h() != keyboard::key::h() { set ok = false }
+    if keyboard::key::i() < 0 { set ok = false }
+    if keyboard::key::i() != keyboard::key::i() { set ok = false }
+    if keyboard::key::j() < 0 { set ok = false }
+    if keyboard::key::j() != keyboard::key::j() { set ok = false }
+    if keyboard::key::k() < 0 { set ok = false }
+    if keyboard::key::k() != keyboard::key::k() { set ok = false }
+    if keyboard::key::l() < 0 { set ok = false }
+    if keyboard::key::l() != keyboard::key::l() { set ok = false }
+    if keyboard::key::m() < 0 { set ok = false }
+    if keyboard::key::m() != keyboard::key::m() { set ok = false }
+    if keyboard::key::n() < 0 { set ok = false }
+    if keyboard::key::n() != keyboard::key::n() { set ok = false }
+    if keyboard::key::o() < 0 { set ok = false }
+    if keyboard::key::o() != keyboard::key::o() { set ok = false }
+    if keyboard::key::p() < 0 { set ok = false }
+    if keyboard::key::p() != keyboard::key::p() { set ok = false }
+    if keyboard::key::q() < 0 { set ok = false }
+    if keyboard::key::q() != keyboard::key::q() { set ok = false }
+    if keyboard::key::r() < 0 { set ok = false }
+    if keyboard::key::r() != keyboard::key::r() { set ok = false }
+    if keyboard::key::s() < 0 { set ok = false }
+    if keyboard::key::s() != keyboard::key::s() { set ok = false }
+    if keyboard::key::t() < 0 { set ok = false }
+    if keyboard::key::t() != keyboard::key::t() { set ok = false }
+    if keyboard::key::u() < 0 { set ok = false }
+    if keyboard::key::u() != keyboard::key::u() { set ok = false }
+    if keyboard::key::v() < 0 { set ok = false }
+    if keyboard::key::v() != keyboard::key::v() { set ok = false }
+    if keyboard::key::w() < 0 { set ok = false }
+    if keyboard::key::w() != keyboard::key::w() { set ok = false }
+    if keyboard::key::x() < 0 { set ok = false }
+    if keyboard::key::x() != keyboard::key::x() { set ok = false }
+    if keyboard::key::y() < 0 { set ok = false }
+    if keyboard::key::y() != keyboard::key::y() { set ok = false }
+    if keyboard::key::z() < 0 { set ok = false }
+    if keyboard::key::z() != keyboard::key::z() { set ok = false }
+    if keyboard::key::zero() < 0 { set ok = false }
+    if keyboard::key::zero() != keyboard::key::zero() { set ok = false }
+    if keyboard::key::one() < 0 { set ok = false }
+    if keyboard::key::one() != keyboard::key::one() { set ok = false }
+    if keyboard::key::two() < 0 { set ok = false }
+    if keyboard::key::two() != keyboard::key::two() { set ok = false }
+    if keyboard::key::three() < 0 { set ok = false }
+    if keyboard::key::three() != keyboard::key::three() { set ok = false }
+    if keyboard::key::four() < 0 { set ok = false }
+    if keyboard::key::four() != keyboard::key::four() { set ok = false }
+    if keyboard::key::five() < 0 { set ok = false }
+    if keyboard::key::five() != keyboard::key::five() { set ok = false }
+    if keyboard::key::six() < 0 { set ok = false }
+    if keyboard::key::six() != keyboard::key::six() { set ok = false }
+    if keyboard::key::seven() < 0 { set ok = false }
+    if keyboard::key::seven() != keyboard::key::seven() { set ok = false }
+    if keyboard::key::eight() < 0 { set ok = false }
+    if keyboard::key::eight() != keyboard::key::eight() { set ok = false }
+    if keyboard::key::nine() < 0 { set ok = false }
+    if keyboard::key::nine() != keyboard::key::nine() { set ok = false }
+    if keyboard::key::space() < 0 { set ok = false }
+    if keyboard::key::space() != keyboard::key::space() { set ok = false }
+    if keyboard::key::return() < 0 { set ok = false }
+    if keyboard::key::return() != keyboard::key::return() { set ok = false }
+    if keyboard::key::backspace() < 0 { set ok = false }
+    if keyboard::key::backspace() != keyboard::key::backspace() { set ok = false }
+    if keyboard::key::tab() < 0 { set ok = false }
+    if keyboard::key::tab() != keyboard::key::tab() { set ok = false }
+    if keyboard::key::escape() < 0 { set ok = false }
+    if keyboard::key::escape() != keyboard::key::escape() { set ok = false }
+    if keyboard::key::delete() < 0 { set ok = false }
+    if keyboard::key::delete() != keyboard::key::delete() { set ok = false }
+    if keyboard::key::backslash() < 0 { set ok = false }
+    if keyboard::key::backslash() != keyboard::key::backslash() { set ok = false }
+    if keyboard::key::backslash::shift() < 0 { set ok = false }
+    if keyboard::key::backslash::shift() != keyboard::key::backslash::shift() { set ok = false }
+    if keyboard::key::backspace::del() < 0 { set ok = false }
+    if keyboard::key::backspace::del() != keyboard::key::backspace::del() { set ok = false }
+    if keyboard::key::insert() < 0 { set ok = false }
+    if keyboard::key::insert() != keyboard::key::insert() { set ok = false }
+    if keyboard::key::home() < 0 { set ok = false }
+    if keyboard::key::home() != keyboard::key::home() { set ok = false }
+    if keyboard::key::end() < 0 { set ok = false }
+    if keyboard::key::end() != keyboard::key::end() { set ok = false }
+    if keyboard::key::pageup() < 0 { set ok = false }
+    if keyboard::key::pageup() != keyboard::key::pageup() { set ok = false }
+    if keyboard::key::pagedown() < 0 { set ok = false }
+    if keyboard::key::pagedown() != keyboard::key::pagedown() { set ok = false }
+    if keyboard::key::left() < 0 { set ok = false }
+    if keyboard::key::left() != keyboard::key::left() { set ok = false }
+    if keyboard::key::right() < 0 { set ok = false }
+    if keyboard::key::right() != keyboard::key::right() { set ok = false }
+    if keyboard::key::up() < 0 { set ok = false }
+    if keyboard::key::up() != keyboard::key::up() { set ok = false }
+    if keyboard::key::down() < 0 { set ok = false }
+    if keyboard::key::down() != keyboard::key::down() { set ok = false }
+    if keyboard::key::f1() < 0 { set ok = false }
+    if keyboard::key::f1() != keyboard::key::f1() { set ok = false }
+    if keyboard::key::f2() < 0 { set ok = false }
+    if keyboard::key::f2() != keyboard::key::f2() { set ok = false }
+    if keyboard::key::f3() < 0 { set ok = false }
+    if keyboard::key::f3() != keyboard::key::f3() { set ok = false }
+    if keyboard::key::f4() < 0 { set ok = false }
+    if keyboard::key::f4() != keyboard::key::f4() { set ok = false }
+    if keyboard::key::f5() < 0 { set ok = false }
+    if keyboard::key::f5() != keyboard::key::f5() { set ok = false }
+    if keyboard::key::f6() < 0 { set ok = false }
+    if keyboard::key::f6() != keyboard::key::f6() { set ok = false }
+    if keyboard::key::f7() < 0 { set ok = false }
+    if keyboard::key::f7() != keyboard::key::f7() { set ok = false }
+    if keyboard::key::f8() < 0 { set ok = false }
+    if keyboard::key::f8() != keyboard::key::f8() { set ok = false }
+    if keyboard::key::f9() < 0 { set ok = false }
+    if keyboard::key::f9() != keyboard::key::f9() { set ok = false }
+    if keyboard::key::f10() < 0 { set ok = false }
+    if keyboard::key::f10() != keyboard::key::f10() { set ok = false }
+    if keyboard::key::f11() < 0 { set ok = false }
+    if keyboard::key::f11() != keyboard::key::f11() { set ok = false }
+    if keyboard::key::f12() < 0 { set ok = false }
+    if keyboard::key::f12() != keyboard::key::f12() { set ok = false }
+    if keyboard::key::colon() < 0 { set ok = false }
+    if keyboard::key::colon() != keyboard::key::colon() { set ok = false }
+    if keyboard::key::semicolon() < 0 { set ok = false }
+    if keyboard::key::semicolon() != keyboard::key::semicolon() { set ok = false }
+    if keyboard::key::comma() < 0 { set ok = false }
+    if keyboard::key::comma() != keyboard::key::comma() { set ok = false }
+    if keyboard::key::period() < 0 { set ok = false }
+    if keyboard::key::period() != keyboard::key::period() { set ok = false }
+    if keyboard::key::slash() < 0 { set ok = false }
+    if keyboard::key::slash() != keyboard::key::slash() { set ok = false }
+    if keyboard::key::plus() < 0 { set ok = false }
+    if keyboard::key::plus() != keyboard::key::plus() { set ok = false }
+    if keyboard::key::minus() < 0 { set ok = false }
+    if keyboard::key::minus() != keyboard::key::minus() { set ok = false }
+    if keyboard::key::equals() < 0 { set ok = false }
+    if keyboard::key::equals() != keyboard::key::equals() { set ok = false }
+    if keyboard::key::leftbracket() < 0 { set ok = false }
+    if keyboard::key::leftbracket() != keyboard::key::leftbracket() { set ok = false }
+    if keyboard::key::rightbracket() < 0 { set ok = false }
+    if keyboard::key::rightbracket() != keyboard::key::rightbracket() { set ok = false }
+    if keyboard::key::quote() < 0 { set ok = false }
+    if keyboard::key::quote() != keyboard::key::quote() { set ok = false }
+    if keyboard::key::backquote() < 0 { set ok = false }
+    if keyboard::key::backquote() != keyboard::key::backquote() { set ok = false }
+    return use! harness::check("keyboard::constants/limit", ok)
+}
+
+@[test]
+pub fn keyboard_constants_anomaly: () :bool {
+    set ok = true :bool mut
+    if keyboard::mod::none() != keyboard::mod::none() { set ok = false }
+    if keyboard::mod::left::shift() != keyboard::mod::left::shift() { set ok = false }
+    if keyboard::mod::right::shift() != keyboard::mod::right::shift() { set ok = false }
+    if keyboard::mod::left::ctrl() != keyboard::mod::left::ctrl() { set ok = false }
+    if keyboard::mod::right::ctrl() != keyboard::mod::right::ctrl() { set ok = false }
+    if keyboard::mod::left::alt() != keyboard::mod::left::alt() { set ok = false }
+    if keyboard::mod::right::alt() != keyboard::mod::right::alt() { set ok = false }
+    if keyboard::mod::shift() != keyboard::mod::shift() { set ok = false }
+    if keyboard::mod::ctrl() != keyboard::mod::ctrl() { set ok = false }
+    if keyboard::mod::alt() != keyboard::mod::alt() { set ok = false }
+    if keyboard::key::a() != keyboard::key::a() { set ok = false }
+    if keyboard::key::b() != keyboard::key::b() { set ok = false }
+    if keyboard::key::c() != keyboard::key::c() { set ok = false }
+    if keyboard::key::d() != keyboard::key::d() { set ok = false }
+    if keyboard::key::e() != keyboard::key::e() { set ok = false }
+    if keyboard::key::f() != keyboard::key::f() { set ok = false }
+    if keyboard::key::g() != keyboard::key::g() { set ok = false }
+    if keyboard::key::h() != keyboard::key::h() { set ok = false }
+    if keyboard::key::i() != keyboard::key::i() { set ok = false }
+    if keyboard::key::j() != keyboard::key::j() { set ok = false }
+    if keyboard::key::k() != keyboard::key::k() { set ok = false }
+    if keyboard::key::l() != keyboard::key::l() { set ok = false }
+    if keyboard::key::m() != keyboard::key::m() { set ok = false }
+    if keyboard::key::n() != keyboard::key::n() { set ok = false }
+    if keyboard::key::o() != keyboard::key::o() { set ok = false }
+    if keyboard::key::p() != keyboard::key::p() { set ok = false }
+    if keyboard::key::q() != keyboard::key::q() { set ok = false }
+    if keyboard::key::r() != keyboard::key::r() { set ok = false }
+    if keyboard::key::s() != keyboard::key::s() { set ok = false }
+    if keyboard::key::t() != keyboard::key::t() { set ok = false }
+    if keyboard::key::u() != keyboard::key::u() { set ok = false }
+    if keyboard::key::v() != keyboard::key::v() { set ok = false }
+    if keyboard::key::w() != keyboard::key::w() { set ok = false }
+    if keyboard::key::x() != keyboard::key::x() { set ok = false }
+    if keyboard::key::y() != keyboard::key::y() { set ok = false }
+    if keyboard::key::z() != keyboard::key::z() { set ok = false }
+    if keyboard::key::zero() != keyboard::key::zero() { set ok = false }
+    if keyboard::key::one() != keyboard::key::one() { set ok = false }
+    if keyboard::key::two() != keyboard::key::two() { set ok = false }
+    if keyboard::key::three() != keyboard::key::three() { set ok = false }
+    if keyboard::key::four() != keyboard::key::four() { set ok = false }
+    if keyboard::key::five() != keyboard::key::five() { set ok = false }
+    if keyboard::key::six() != keyboard::key::six() { set ok = false }
+    if keyboard::key::seven() != keyboard::key::seven() { set ok = false }
+    if keyboard::key::eight() != keyboard::key::eight() { set ok = false }
+    if keyboard::key::nine() != keyboard::key::nine() { set ok = false }
+    if keyboard::key::space() != keyboard::key::space() { set ok = false }
+    if keyboard::key::return() != keyboard::key::return() { set ok = false }
+    if keyboard::key::backspace() != keyboard::key::backspace() { set ok = false }
+    if keyboard::key::tab() != keyboard::key::tab() { set ok = false }
+    if keyboard::key::escape() != keyboard::key::escape() { set ok = false }
+    if keyboard::key::delete() != keyboard::key::delete() { set ok = false }
+    if keyboard::key::backslash() != keyboard::key::backslash() { set ok = false }
+    if keyboard::key::backslash::shift() != keyboard::key::backslash::shift() { set ok = false }
+    if keyboard::key::backspace::del() != keyboard::key::backspace::del() { set ok = false }
+    if keyboard::key::insert() != keyboard::key::insert() { set ok = false }
+    if keyboard::key::home() != keyboard::key::home() { set ok = false }
+    if keyboard::key::end() != keyboard::key::end() { set ok = false }
+    if keyboard::key::pageup() != keyboard::key::pageup() { set ok = false }
+    if keyboard::key::pagedown() != keyboard::key::pagedown() { set ok = false }
+    if keyboard::key::left() != keyboard::key::left() { set ok = false }
+    if keyboard::key::right() != keyboard::key::right() { set ok = false }
+    if keyboard::key::up() != keyboard::key::up() { set ok = false }
+    if keyboard::key::down() != keyboard::key::down() { set ok = false }
+    if keyboard::key::f1() != keyboard::key::f1() { set ok = false }
+    if keyboard::key::f2() != keyboard::key::f2() { set ok = false }
+    if keyboard::key::f3() != keyboard::key::f3() { set ok = false }
+    if keyboard::key::f4() != keyboard::key::f4() { set ok = false }
+    if keyboard::key::f5() != keyboard::key::f5() { set ok = false }
+    if keyboard::key::f6() != keyboard::key::f6() { set ok = false }
+    if keyboard::key::f7() != keyboard::key::f7() { set ok = false }
+    if keyboard::key::f8() != keyboard::key::f8() { set ok = false }
+    if keyboard::key::f9() != keyboard::key::f9() { set ok = false }
+    if keyboard::key::f10() != keyboard::key::f10() { set ok = false }
+    if keyboard::key::f11() != keyboard::key::f11() { set ok = false }
+    if keyboard::key::f12() != keyboard::key::f12() { set ok = false }
+    if keyboard::key::colon() != keyboard::key::colon() { set ok = false }
+    if keyboard::key::semicolon() != keyboard::key::semicolon() { set ok = false }
+    if keyboard::key::comma() != keyboard::key::comma() { set ok = false }
+    if keyboard::key::period() != keyboard::key::period() { set ok = false }
+    if keyboard::key::slash() != keyboard::key::slash() { set ok = false }
+    if keyboard::key::plus() != keyboard::key::plus() { set ok = false }
+    if keyboard::key::minus() != keyboard::key::minus() { set ok = false }
+    if keyboard::key::equals() != keyboard::key::equals() { set ok = false }
+    if keyboard::key::leftbracket() != keyboard::key::leftbracket() { set ok = false }
+    if keyboard::key::rightbracket() != keyboard::key::rightbracket() { set ok = false }
+    if keyboard::key::quote() != keyboard::key::quote() { set ok = false }
+    if keyboard::key::backquote() != keyboard::key::backquote() { set ok = false }
+    use! harness::anomaly("symbols/sdl3_keyboard", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
+    return use! harness::check("keyboard::constants/anomaly", ok)
+}

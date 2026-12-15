@@ -1,4 +1,5 @@
 module joystick
+load sdl::sdl3::conv
 
 extern lib "SDL3"
 
@@ -38,87 +39,82 @@ extern fn SDL_DetachVirtualJoystick: (instance_id :i64) :bool lib "SDL3"
 extern fn SDL_LockJoysticks: () lib "SDL3"
 extern fn SDL_UnlockJoysticks: () lib "SDL3"
 
-extern fn rt_alloc_raw: (size :i64) :i64 lib "c"
-extern fn rt_free_raw: (ptr :i64) lib "c"
-extern fn rt_write_u32: (ptr :i64, val :i64) lib "c"
-extern fn rt_read_u32: (ptr :i64) :i64 lib "c"
-extern fn rt_read_u64: (ptr :i64) :i64 lib "c"
 extern fn rt_read_ptr: (ptr :i64) :i64 lib "c"
 
-pub fn has_joystick: () :bool { return SDL_HasJoystick() }
+pub fn has::joystick: () :bool { return SDL_HasJoystick() }
 
-pub fn get_joysticks: () :i64 {
-    set count_ptr = rt_alloc_raw(4)
+pub fn get::joysticks: () :i64 {
+    set count_ptr = conv::alloc::raw(4)
     if count_ptr == 0 { return 0 }
     set list = SDL_GetJoysticks(count_ptr)
-    set count = rt_read_u32(count_ptr)
-    rt_free_raw(count_ptr)
+    set count = conv::read::u32(count_ptr)
+    conv::free::raw(count_ptr)
     // returns pointer to array of i32 instance IDs; caller must free
     return list
 }
 
-pub fn get_count: () :i64 {
-    set count_ptr = rt_alloc_raw(4)
+pub fn get::count: () :i64 {
+    set count_ptr = conv::alloc::raw(4)
     if count_ptr == 0 { return 0 }
     SDL_GetJoysticks(count_ptr)
-    set count = rt_read_u32(count_ptr)
-    rt_free_raw(count_ptr)
+    set count = conv::read::u32(count_ptr)
+    conv::free::raw(count_ptr)
     return count
 }
 
-pub fn get_name_for_id: (instance_id :i64) :str { return SDL_GetJoystickNameForID(instance_id) }
-pub fn get_path_for_id: (instance_id :i64) :str { return SDL_GetJoystickPathForID(instance_id) }
-pub fn get_player_index_for_id: (instance_id :i64) :i64 { return SDL_GetJoystickPlayerIndexForID(instance_id) }
-pub fn get_vendor_for_id: (instance_id :i64) :i64 { return SDL_GetJoystickVendorForID(instance_id) }
-pub fn get_product_for_id: (instance_id :i64) :i64 { return SDL_GetJoystickProductForID(instance_id) }
-pub fn get_product_version_for_id: (instance_id :i64) :i64 { return SDL_GetJoystickProductVersionForID(instance_id) }
-pub fn get_type_for_id: (instance_id :i64) :i64 { return SDL_GetJoystickTypeForID(instance_id) }
+pub fn get::name::for::id: (instance_id :i64) :str { return SDL_GetJoystickNameForID(instance_id) }
+pub fn get::path::for::id: (instance_id :i64) :str { return SDL_GetJoystickPathForID(instance_id) }
+pub fn get::player::index::for::id: (instance_id :i64) :i64 { return SDL_GetJoystickPlayerIndexForID(instance_id) }
+pub fn get::vendor::for::id: (instance_id :i64) :i64 { return SDL_GetJoystickVendorForID(instance_id) }
+pub fn get::product::for::id: (instance_id :i64) :i64 { return SDL_GetJoystickProductForID(instance_id) }
+pub fn get::product::version::for::id: (instance_id :i64) :i64 { return SDL_GetJoystickProductVersionForID(instance_id) }
+pub fn get::type::for::id: (instance_id :i64) :i64 { return SDL_GetJoystickTypeForID(instance_id) }
 
 pub fn open: (instance_id :i64) :i64 { return SDL_OpenJoystick(instance_id) }
 pub fn close: (joystick :i64) { SDL_CloseJoystick(joystick) }
 
-pub fn get_id: (joystick :i64) :i64 { return SDL_GetJoystickID(joystick) }
-pub fn get_name: (joystick :i64) :str { return SDL_GetJoystickName(joystick) }
-pub fn get_path: (joystick :i64) :str { return SDL_GetJoystickPath(joystick) }
-pub fn get_player_index: (joystick :i64) :i64 { return SDL_GetJoystickPlayerIndex(joystick) }
-pub fn set_player_index: (joystick :i64, idx :i64) :bool { return SDL_SetJoystickPlayerIndex(joystick idx) }
-pub fn get_vendor: (joystick :i64) :i64 { return SDL_GetJoystickVendor(joystick) }
-pub fn get_product: (joystick :i64) :i64 { return SDL_GetJoystickProduct(joystick) }
-pub fn get_product_version: (joystick :i64) :i64 { return SDL_GetJoystickProductVersion(joystick) }
-pub fn get_type: (joystick :i64) :i64 { return SDL_GetJoystickType(joystick) }
+pub fn get::id: (joystick :i64) :i64 { return SDL_GetJoystickID(joystick) }
+pub fn get::name: (joystick :i64) :str { return SDL_GetJoystickName(joystick) }
+pub fn get::path: (joystick :i64) :str { return SDL_GetJoystickPath(joystick) }
+pub fn get::player::index: (joystick :i64) :i64 { return SDL_GetJoystickPlayerIndex(joystick) }
+pub fn set::player::index: (joystick :i64, idx :i64) :bool { return SDL_SetJoystickPlayerIndex(joystick idx) }
+pub fn get::vendor: (joystick :i64) :i64 { return SDL_GetJoystickVendor(joystick) }
+pub fn get::product: (joystick :i64) :i64 { return SDL_GetJoystickProduct(joystick) }
+pub fn get::product::version: (joystick :i64) :i64 { return SDL_GetJoystickProductVersion(joystick) }
+pub fn get::type: (joystick :i64) :i64 { return SDL_GetJoystickType(joystick) }
 
-pub fn get_axis: (joystick :i64, axis :i64) :i64 { return SDL_GetJoystickAxis(joystick axis) }
-pub fn get_axis_initial_state: (joystick :i64, axis :i64) :i64 {
-    set state_ptr = rt_alloc_raw(4)
+pub fn get::axis: (joystick :i64, axis :i64) :i64 { return SDL_GetJoystickAxis(joystick axis) }
+pub fn get::axis::initial::state: (joystick :i64, axis :i64) :i64 {
+    set state_ptr = conv::alloc::raw(4)
     if state_ptr == 0 { return 0 }
     SDL_GetJoystickAxisInitialState(joystick axis state_ptr)
-    set val = rt_read_u32(state_ptr)
-    rt_free_raw(state_ptr)
+    set val = conv::read::u32(state_ptr)
+    conv::free::raw(state_ptr)
     return val
 }
 
-pub fn get_button: (joystick :i64, button :i64) :bool { return SDL_GetJoystickButton(joystick button) }
-pub fn get_hat: (joystick :i64, hat :i64) :i64 { return SDL_GetJoystickHat(joystick hat) }
+pub fn get::button: (joystick :i64, button :i64) :bool { return SDL_GetJoystickButton(joystick button) }
+pub fn get::hat: (joystick :i64, hat :i64) :i64 { return SDL_GetJoystickHat(joystick hat) }
 
-pub fn set_virtual_axis: (joystick :i64, axis :i64, value :i64) :bool { return SDL_SetJoystickVirtualAxis(joystick axis value) }
-pub fn set_virtual_button: (joystick :i64, button :i64, down :bool) :bool { return SDL_SetJoystickVirtualButton(joystick button down) }
-pub fn set_virtual_hat: (joystick :i64, hat :i64, value :i64) :bool { return SDL_SetJoystickVirtualHat(joystick hat value) }
+pub fn set::virtual::axis: (joystick :i64, axis :i64, value :i64) :bool { return SDL_SetJoystickVirtualAxis(joystick axis value) }
+pub fn set::virtual::button: (joystick :i64, button :i64, down :bool) :bool { return SDL_SetJoystickVirtualButton(joystick button down) }
+pub fn set::virtual::hat: (joystick :i64, hat :i64, value :i64) :bool { return SDL_SetJoystickVirtualHat(joystick hat value) }
 
-pub fn is_virtual: (instance_id :i64) :bool { return SDL_IsJoystickVirtual(instance_id) }
+pub fn is::virtual: (instance_id :i64) :bool { return SDL_IsJoystickVirtual(instance_id) }
 
 pub fn lock: () { SDL_LockJoysticks() }
 pub fn unlock: () { SDL_UnlockJoysticks() }
 
 // ── Joystick type constants ─────────────────────────────────────────
-pub fn type_unknown: () :i64 { return 0 }
-pub fn type_gamepad: () :i64 { return 1 }
-pub fn type_wheel: () :i64 { return 2 }
-pub fn type_arctStick: () :i64 { return 3 }
-pub fn type_flightStick: () :i64 { return 4 }
-pub fn type_dancePad: () :i64 { return 5 }
-pub fn type_guitar: () :i64 { return 6 }
-pub fn type_drumKit: () :i64 { return 7 }
-pub fn type_dancePadAlternate: () :i64 { return 8 }
-pub fn type_guitarAlternate: () :i64 { return 9 }
-pub fn type_ddrum: () :i64 { return 10 }
-pub fn type_arcadePad: () :i64 { return 11 }
+pub fn type::unknown: () :i64 { return 0 }
+pub fn type::gamepad: () :i64 { return 1 }
+pub fn type::wheel: () :i64 { return 2 }
+pub fn type::arctStick: () :i64 { return 3 }
+pub fn type::flightStick: () :i64 { return 4 }
+pub fn type::dancePad: () :i64 { return 5 }
+pub fn type::guitar: () :i64 { return 6 }
+pub fn type::drumKit: () :i64 { return 7 }
+pub fn type::dancePadAlternate: () :i64 { return 8 }
+pub fn type::guitarAlternate: () :i64 { return 9 }
+pub fn type::ddrum: () :i64 { return 10 }
+pub fn type::arcadePad: () :i64 { return 11 }

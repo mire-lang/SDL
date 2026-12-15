@@ -1,0 +1,55 @@
+load sdl::sdl2::power
+load! /tests/_support/harness
+
+@[test]
+pub fn power_state_unknown_success: () :bool {
+    return use! harness::check("power::state::unknown", power::state::unknown() == 0)
+}
+
+@[test]
+pub fn power_state_on_battery_success: () :bool {
+    return use! harness::check("power::state::on::battery", power::state::on::battery() == 1)
+}
+
+@[test]
+pub fn power_state_no_battery_success: () :bool {
+    return use! harness::check("power::state::no::battery", power::state::no::battery() == 2)
+}
+
+@[test]
+pub fn power_state_charging_success: () :bool {
+    return use! harness::check("power::state::charging", power::state::charging() == 3)
+}
+
+@[test]
+pub fn power_state_charged_success: () :bool {
+    return use! harness::check("power::state::charged", power::state::charged() == 4)
+}
+
+@[test]
+pub fn power_constants_limit: () :bool {
+    set ok = true :bool mut
+    if power::state::unknown() < 0 { set ok = false }
+    if power::state::unknown() != power::state::unknown() { set ok = false }
+    if power::state::on::battery() < 0 { set ok = false }
+    if power::state::on::battery() != power::state::on::battery() { set ok = false }
+    if power::state::no::battery() < 0 { set ok = false }
+    if power::state::no::battery() != power::state::no::battery() { set ok = false }
+    if power::state::charging() < 0 { set ok = false }
+    if power::state::charging() != power::state::charging() { set ok = false }
+    if power::state::charged() < 0 { set ok = false }
+    if power::state::charged() != power::state::charged() { set ok = false }
+    return use! harness::check("power::constants/limit", ok)
+}
+
+@[test]
+pub fn power_constants_anomaly: () :bool {
+    set ok = true :bool mut
+    if power::state::unknown() != power::state::unknown() { set ok = false }
+    if power::state::on::battery() != power::state::on::battery() { set ok = false }
+    if power::state::no::battery() != power::state::no::battery() { set ok = false }
+    if power::state::charging() != power::state::charging() { set ok = false }
+    if power::state::charged() != power::state::charged() { set ok = false }
+    use! harness::anomaly("symbols/sdl2_power", "stable_repeat", "each constant evaluated twice", "identical", "compared", ok)
+    return use! harness::check("power::constants/anomaly", ok)
+}
