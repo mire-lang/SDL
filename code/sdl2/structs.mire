@@ -3,7 +3,6 @@ load sdl::sdl2::conv
 
 extern lib "SDL2"
 
-
 extern fn rt_write_f32: (ptr :i64, val :f64) lib "c"
 extern fn rt_read_f64: (ptr :i64) :f64 lib "c"
 

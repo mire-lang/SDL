@@ -322,7 +322,6 @@ pub fn destroy::rect: (ptr :i64) {
     if ptr != 0 { conv::free::raw(ptr) }
 }
 
-
 pub fn rect::get::x: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr) }
 pub fn rect::get::y: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr + 4) }
 pub fn rect::get::w: (rect_ptr :i64) :i64 { return conv::read::u32(rect_ptr + 8) }

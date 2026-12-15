@@ -42,7 +42,6 @@ extern fn SDL_AddGamepadMapping: (mapping :str) :i64 lib "SDL3"
 extern fn SDL_AddGamepadMappingsFromFile: (file :str) :i64 lib "SDL3"
 extern fn SDL_ReloadGamepadMappings: () :bool lib "SDL3"
 
-
 pub fn has::gamepad: () :bool { return SDL_HasGamepad() }
 
 pub fn get::count: () :i64 {

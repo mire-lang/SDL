@@ -3,7 +3,6 @@ load sdl::sdl3::conv
 
 extern lib "SDL3"
 
-
 extern fn rt_write_f32: (ptr :i64, val :f64) lib "c"
 extern fn rt_read_f32: (ptr :i64) :f64 lib "c"
 
@@ -119,4 +118,3 @@ pub fn color::set::r: (ptr :i64, r :i64) { conv::write::u8(ptr, r) }
 pub fn color::set::g: (ptr :i64, g :i64) { conv::write::u8(ptr + 1, g) }
 pub fn color::set::b: (ptr :i64, b :i64) { conv::write::u8(ptr + 2, b) }
 pub fn color::set::a: (ptr :i64, a :i64) { conv::write::u8(ptr + 3, a) }
-
