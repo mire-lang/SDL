@@ -17,7 +17,6 @@ extern fn SDL_GetSensorData: (sensor :i64, data_ptr :i64, num_values :i64) :bool
 extern fn SDL_CloseSensor: (sensor :i64) lib "SDL3"
 extern fn SDL_UpdateSensors: () lib "SDL3"
 
-
 pub fn get::count: () :i64 {
     set count_ptr = conv::alloc::raw(4)
     if count_ptr == 0 { return 0 }

@@ -28,7 +28,6 @@ extern fn SDL_StopHapticEffects: (haptic :i64) :bool lib "SDL3"
 extern fn SDL_SetHapticGain: (haptic :i64, gain :i64) :bool lib "SDL3"
 extern fn SDL_SetHapticAutocenter: (haptic :i64, autocenter :i64) :bool lib "SDL3"
 
-
 pub fn get::count: () :i64 {
     set count_ptr = conv::alloc::raw(4)
     if count_ptr == 0 { return 0 }

@@ -74,7 +74,7 @@ pub fn test_structs_color_constants: () :bool {
         return false
     }
     render::color::destroy(w)
-    
+
     set b = render::color::black()
     if b == 0 { return false }
     if render::color::get::r(b) != 0 {

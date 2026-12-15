@@ -44,7 +44,6 @@ extern fn SDL_GetRendererOutputSize: (renderer :i64, w :i64, h :i64) :i64 lib "S
 extern fn SDL_SetRenderTarget: (renderer :i64, texture :i64) :i64 lib "SDL2"
 extern fn SDL_GetRenderTarget: (renderer :i64) :i64 lib "SDL2"
 
-
 pub fn texture::access::static: () :i64 { return 0 }
 pub fn texture::access::streaming: () :i64 { return 1 }
 pub fn texture::access::target: () :i64 { return 2 }
