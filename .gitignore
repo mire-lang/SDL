@@ -7,3 +7,6 @@ tests/symbols/*/logs/*
 !tests/symbols/*/logs/.gitkeep
 tests/*/fixtures/tmp/
 tests/symbols/*/fixtures/tmp/
+
+# The contributor record is not part of the package (removed from history by decision of the PM)
+CONTRIBUTORS.md
